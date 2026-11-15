@@ -61,34 +61,21 @@ export default function TelecomCableSplicingPage() {
 
         {/* Photo grid */}
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <div className="grid grid-cols-3 gap-3">
-            <div className="rounded-xl overflow-hidden aspect-video shadow-md">
-              <Image
-                src="/images/copper/IMG_0074.jpg"
-                alt="Telecom technician performing aerial splice work"
-                width={400}
-                height={225}
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="rounded-xl overflow-hidden aspect-video shadow-md">
-              <Image
-                src="/images/copper/IMG_0089.jpg"
-                alt="Underground copper cable splice closure"
-                width={400}
-                height={225}
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="rounded-xl overflow-hidden aspect-video shadow-md">
-              <Image
-                src="/images/copper/IMG_0677.jpg"
-                alt="OSP cable splicing in manhole vault"
-                width={400}
-                height={225}
-                className="w-full h-full object-cover"
-              />
-            </div>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            {[
+              { src: '/images/co/IMG_9719.JPG', alt: 'Central office system alarm panel with status indicators' },
+              { src: '/images/co/IMG_9691.JPG', alt: 'ADTRAN HTU-C telecom line cards in equipment rack' },
+              { src: '/images/co/IMG_9712.JPG', alt: 'Nortel DMS-100 digital switching system' },
+              { src: '/images/co/IMG_9704.JPG', alt: 'Telecom Solutions digital clock distributor' },
+              { src: '/images/co/IMG_9695.JPG', alt: 'Telecom equipment bay with active alarm indicators' },
+              { src: '/images/co/IMG_9717.JPG', alt: 'Digicept recorded announcement system' },
+              { src: '/images/co/IMG_9699.JPG', alt: 'Tellabs DDB termination panels' },
+              { src: '/images/co/IMG_9720.JPG', alt: 'Primary test console and communications panel' },
+            ].map((photo) => (
+              <div key={photo.src} className="rounded-lg overflow-hidden aspect-square">
+                <Image src={photo.src} alt={photo.alt} width={240} height={240} className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+              </div>
+            ))}
           </div>
         </div>
 
@@ -161,6 +148,44 @@ export default function TelecomCableSplicingPage() {
                   </ul>
                 </div>
               ))}
+            </div>
+          </section>
+
+          {/* Central Office Environment */}
+          <section>
+            <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">Inside the Central Office</h2>
+            <p className="text-[#555555] leading-relaxed mb-5">
+              ISP splice work happens inside controlled central office environments — surrounded by switching
+              equipment, distribution frames, and test systems that every telecom splicer recognizes on sight.
+            </p>
+            <div className="grid grid-cols-3 gap-3">
+              <div className="rounded-xl overflow-hidden aspect-video shadow-md">
+                <Image
+                  src="/images/co/IMG_9700.JPG"
+                  alt="ADTRAN SCU and HTUC cards in central office rack"
+                  width={400}
+                  height={225}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="rounded-xl overflow-hidden aspect-video shadow-md">
+                <Image
+                  src="/images/co/IMG_9698.JPG"
+                  alt="Wescom DDL237 COT line units with indicator lights"
+                  width={400}
+                  height={225}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="rounded-xl overflow-hidden aspect-video shadow-md">
+                <Image
+                  src="/images/co/IMG_9721.JPG"
+                  alt="4TEL Teradyne automated test system"
+                  width={400}
+                  height={225}
+                  className="w-full h-full object-cover"
+                />
+              </div>
             </div>
           </section>
 

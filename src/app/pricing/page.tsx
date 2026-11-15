@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Image from 'next/image'
 
 export const metadata: Metadata = {
   title: 'Pricing, Cable Splicing Contractor Directory',
@@ -183,6 +184,26 @@ export default function PricingPage() {
             </div>
           ))}
         </div>
+      </section>
+
+      {/* Industry photo strip */}
+      <section className="bg-[#1a1a3e] py-8 px-4 overflow-hidden">
+        <div className="flex gap-3 justify-center flex-wrap max-w-5xl mx-auto">
+          {[
+            { src: '/images/co/IMG_9719.JPG', alt: 'CO alarm panel' },
+            { src: '/images/co/IMG_9691.JPG', alt: 'ADTRAN telecom rack' },
+            { src: '/images/co/photo-22192_singular_display_fullPicture.jpeg', alt: 'Cross-connect frame' },
+            { src: '/images/co/IMG_9712.JPG', alt: 'DMS-100 switch' },
+            { src: '/images/co/IMG_9723.JPG', alt: 'Copper pairs' },
+          ].map((photo) => (
+            <div key={photo.src} className="w-40 h-28 rounded-lg overflow-hidden ring-1 ring-white/10 shrink-0">
+              <Image src={photo.src} alt={photo.alt} width={160} height={112} className="w-full h-full object-cover opacity-70" />
+            </div>
+          ))}
+        </div>
+        <p className="text-white/40 text-xs text-center mt-4">
+          Built by telecom professionals, for telecom professionals.
+        </p>
       </section>
 
       {/* Value prop strip */}

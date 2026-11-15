@@ -333,8 +333,8 @@ export default function HeroSection() {
             </div>
             <div className="hero-photo-item rounded-xl overflow-hidden shadow-xl ring-1 ring-[#e8e8e8]" style={{ aspectRatio: '4/3' }}>
               <Image
-                src="/images/equipment/IMG_5898.jpg"
-                alt="Fusion splicer equipment"
+                src="/images/co/IMG_9719.JPG"
+                alt="Central office system alarm panel with amber and red status indicators"
                 width={280}
                 height={210}
                 className="w-full h-full object-cover"

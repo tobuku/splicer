@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -16,6 +17,8 @@ const categories = [
     iconColor: 'text-blue-400',
     accentClass: 'text-blue-400',
     bgAccent: 'bg-blue-500/5',
+    photo: '/images/co/IMG_9719.JPG',
+    photoAlt: 'Central office system alarm panel',
     description:
       'Certified technicians for telecommunications infrastructure splicing, backbone connections, and network buildouts.',
     services: ['OSP Plant Splicing', 'Central Office Connections', 'DSLAM / FTTX Splicing', 'Splicing Vault Work'],
@@ -43,6 +46,8 @@ const categories = [
     iconColor: 'text-emerald-400',
     accentClass: 'text-emerald-400',
     bgAccent: 'bg-emerald-500/5',
+    photo: '/images/co/IMG_9702.JPG',
+    photoAlt: 'Telecom circuit board with precision fiber electronics',
     description:
       'Precision fusion and mechanical splicing for single-mode, multi-mode, and ribbon fiber deployments.',
     services: ['Fusion Splicing', 'Mechanical Splicing', 'OTDR Testing', 'Ribbon Fiber Splicing'],
@@ -70,6 +75,8 @@ const categories = [
     iconColor: 'text-amber-400',
     accentClass: 'text-amber-400',
     bgAccent: 'bg-amber-500/5',
+    photo: '/images/co/IMG_9723.JPG',
+    photoAlt: 'Twisted copper pairs with standard telco color code',
     description:
       'Underground and aerial copper cable splicing for telephone, DSL, and low-voltage infrastructure.',
     services: ['Telephone Line Splicing', 'Underground Copper Repair', 'Buried Cable Splicing', 'Pedestal Work'],
@@ -163,6 +170,17 @@ export default function CategoryGrid() {
               style={{ background: cat.accentColor, opacity: 0.5 }}
               aria-hidden="true"
             />
+
+            {/* Category photo */}
+            <div className="rounded-lg overflow-hidden aspect-video mb-4 -mx-1">
+              <Image
+                src={cat.photo}
+                alt={cat.photoAlt}
+                width={360}
+                height={200}
+                className="w-full h-full object-cover"
+              />
+            </div>
 
             <div className={`${cat.iconColor} mb-4`}>{cat.icon}</div>
 

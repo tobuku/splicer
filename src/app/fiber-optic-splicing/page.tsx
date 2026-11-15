@@ -63,7 +63,7 @@ export default function FiberOpticSplicingPage() {
 
           {/* Photo gallery */}
           <section>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
               {[
                 { src: '/images/fiber/IMG_0989.jpg', alt: 'Fiber splice tray with completed fusion splices' },
                 { src: '/images/fiber/IMG_5022.JPG', alt: 'VFL red laser light tracing fiber in splice tray' },
@@ -73,6 +73,8 @@ export default function FiberOpticSplicingPage() {
                 { src: '/images/fiber/IMG_5052.JPG', alt: 'Technicians working fiber splice tray in the field' },
                 { src: '/images/fiber/IMG_8940.JPG', alt: 'Technician feeding fiber into underground splice housing' },
                 { src: '/images/fiber/IMG_3525.jpg', alt: 'SC/APC fiber cassette with green connectors' },
+                { src: '/images/co/IMG_9702.JPG', alt: 'Telecom circuit board closeup showing precision electronics' },
+                { src: '/images/co/IMG_9716.JPG', alt: 'Equipment rack with active fiber and telecom cards' },
               ].map((photo) => (
                 <div key={photo.src} className="rounded-lg overflow-hidden aspect-square">
                   <Image src={photo.src} alt={photo.alt} width={240} height={240} className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />

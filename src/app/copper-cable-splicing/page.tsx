@@ -70,6 +70,10 @@ export default function CopperCableSplicingPage() {
                 { src: '/images/copper/IMG_0673.jpg', alt: 'Multi-pair copper splicing' },
                 { src: '/images/copper/IMG_0818.jpg', alt: 'Underground copper repair' },
                 { src: '/images/copper/IMG_0820.jpg', alt: 'Pedestal cable work' },
+                { src: '/images/co/IMG_9723.JPG', alt: 'Twisted copper pairs showing standard telco color code' },
+                { src: '/images/co/IMG_9724.JPG', alt: 'Cross-connect frame with color-coded jumper wires' },
+                { src: '/images/co/IMG_9725.JPG', alt: '66-block punch-down frame with cable pairs' },
+                { src: '/images/co/od_photo-22145_singular_display_fullPicture.jpeg', alt: 'Protector frame with color-coded terminals' },
               ].map((photo) => (
                 <div key={photo.src} className="rounded-lg overflow-hidden aspect-square">
                   <Image src={photo.src} alt={photo.alt} width={240} height={240} className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
@@ -145,6 +149,45 @@ export default function CopperCableSplicingPage() {
                   </ul>
                 </div>
               ))}
+            </div>
+          </section>
+
+          {/* Distribution frames and cable vault */}
+          <section>
+            <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">The Distribution Plant</h2>
+            <p className="text-[#555555] leading-relaxed mb-5">
+              Copper cable splicing connects the outside plant to the distribution frames, cross-connects, and
+              protector equipment inside the central office — the backbone of legacy telephone infrastructure
+              that still serves millions of lines.
+            </p>
+            <div className="grid grid-cols-3 gap-3">
+              <div className="rounded-xl overflow-hidden aspect-video shadow-md">
+                <Image
+                  src="/images/co/od_photo-22175_singular_display_fullPicture.jpeg"
+                  alt="Main distribution frame with hundreds of copper pairs"
+                  width={400}
+                  height={225}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="rounded-xl overflow-hidden aspect-video shadow-md">
+                <Image
+                  src="/images/co/photo-22168_singular_display_fullPicture.jpeg"
+                  alt="Cross-connect frame with punched-down jumper wires"
+                  width={400}
+                  height={225}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="rounded-xl overflow-hidden aspect-video shadow-md">
+                <Image
+                  src="/images/co/od_photo-22171_singular_display_fullPicture.jpeg"
+                  alt="Cable vault with laced and bundled distribution cables"
+                  width={400}
+                  height={225}
+                  className="w-full h-full object-cover"
+                />
+              </div>
             </div>
           </section>
 

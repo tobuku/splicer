@@ -112,8 +112,8 @@ export default function HowItWorks() {
               </div>
               <div ref={photo2Ref} className="hiw-photo rounded-xl overflow-hidden aspect-square shadow-xl ring-1 ring-[#e8e8e8]">
                 <Image
-                  src="/images/copper/IMG_0024.jpg"
-                  alt="Copper cable splicing"
+                  src="/images/co/photo-22192_singular_display_fullPicture.jpeg"
+                  alt="Cross-connect frame with color-coded jumper wires"
                   width={240}
                   height={240}
                   className="w-full h-full object-cover"
@@ -121,8 +121,8 @@ export default function HowItWorks() {
               </div>
               <div ref={photo3Ref} className="hiw-photo rounded-xl overflow-hidden aspect-square shadow-xl ring-1 ring-[#e8e8e8]">
                 <Image
-                  src="/images/equipment/IMG_5898.jpg"
-                  alt="Splice equipment"
+                  src="/images/co/IMG_9691.JPG"
+                  alt="ADTRAN telecom equipment rack with active indicator LEDs"
                   width={240}
                   height={240}
                   className="w-full h-full object-cover"

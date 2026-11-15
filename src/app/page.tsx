@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import HeroSection from '@/components/home/HeroSection'
 import CategoryGrid from '@/components/home/CategoryGrid'
+import IndustryGallery from '@/components/home/IndustryGallery'
 import HowItWorks from '@/components/home/HowItWorks'
 import TrustBar from '@/components/home/TrustBar'
 import BlogPreview from '@/components/home/BlogPreview'
@@ -17,6 +18,7 @@ export default function HomePage() {
       <HeroSection />
       <TrustBar />
       <CategoryGrid />
+      <IndustryGallery />
       <HowItWorks />
       <BlogPreview />
       <StickyCallButton />
