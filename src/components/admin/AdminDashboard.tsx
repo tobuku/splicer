@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 
 interface Stats {
   total: number
@@ -19,9 +19,26 @@ interface AdminListing {
   createdAt: string
 }
 
+function getToken(): string | null {
+  return sessionStorage.getItem('ADMIN_TOKEN')
+}
+
+function authHeaders(): Record<string, string> {
+  const token = getToken()
+  return token ? { Authorization: `Bearer ${token}` } : {}
+}
+
+function adminFetch(url: string, init?: RequestInit): Promise<Response> {
+  return fetch(url, {
+    ...init,
+    headers: { ...authHeaders(), ...init?.headers },
+  })
+}
+
 export default function AdminDashboard() {
   const [authed, setAuthed] = useState(false)
   const [password, setPassword] = useState('')
+  const [loginError, setLoginError] = useState('')
   const [stats, setStats] = useState<Stats | null>(null)
   const [listings, setListings] = useState<AdminListing[]>([])
   const [queue, setQueue] = useState<AdminListing[]>([])
@@ -30,75 +47,87 @@ export default function AdminDashboard() {
   const [loading, setLoading] = useState(false)
   const [queueLoading, setQueueLoading] = useState(false)
 
-  const ADMIN_PASS = 'splice2025'
-
   useEffect(() => {
-    if (sessionStorage.getItem('ADMIN_AUTHED') === 'true') {
+    if (getToken()) {
       setAuthed(true)
     }
   }, [])
 
-  useEffect(() => {
-    if (!authed) return
-    fetch('/api/admin/stats').then(r => r.json()).then(setStats).catch(() => {})
-    fetch('/api/admin/listings').then(r => r.json()).then(d => setListings(d.listings || [])).catch(() => {})
-    loadQueue()
-  }, [authed])
-
-  function loadQueue() {
+  const loadQueue = useCallback(() => {
     setQueueLoading(true)
-    fetch('/api/admin/listings?published=false')
-      .then(r => r.json())
+    adminFetch('/api/admin/listings?published=false')
+      .then(r => { if (!r.ok) throw new Error(); return r.json() })
       .then(d => setQueue(d.listings || []))
       .catch(() => {})
       .finally(() => setQueueLoading(false))
-  }
+  }, [])
 
-  function login(e: React.FormEvent) {
+  useEffect(() => {
+    if (!authed) return
+    adminFetch('/api/admin/stats').then(r => r.json()).then(setStats).catch(() => {})
+    adminFetch('/api/admin/listings').then(r => r.json()).then(d => setListings(d.listings || [])).catch(() => {})
+    loadQueue()
+  }, [authed, loadQueue])
+
+  async function login(e: React.FormEvent) {
     e.preventDefault()
-    if (password === ADMIN_PASS) {
-      sessionStorage.setItem('ADMIN_AUTHED', 'true')
+    setLoginError('')
+    try {
+      const res = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password }),
+      })
+      if (!res.ok) {
+        setLoginError('Incorrect password')
+        return
+      }
+      const { token } = await res.json()
+      sessionStorage.setItem('ADMIN_TOKEN', token)
       setAuthed(true)
-    } else {
-      alert('Incorrect password')
+    } catch {
+      setLoginError('Login failed — check your connection')
     }
   }
 
+  function logout() {
+    sessionStorage.removeItem('ADMIN_TOKEN')
+    setAuthed(false)
+  }
+
   async function togglePublish(id: string, published: boolean) {
-    await fetch(`/api/admin/listings/${id}`, {
+    await adminFetch(`/api/admin/listings/${id}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ published: !published }),
     })
     setListings(prev => prev.map(l => l.id === id ? { ...l, published: !published } : l))
     loadQueue()
-    fetch('/api/admin/stats').then(r => r.json()).then(setStats).catch(() => {})
+    adminFetch('/api/admin/stats').then(r => r.json()).then(setStats).catch(() => {})
   }
 
   async function deleteListing(id: string) {
     if (!confirm('Delete this listing?')) return
-    await fetch(`/api/admin/listings/${id}`, { method: 'DELETE' })
+    await adminFetch(`/api/admin/listings/${id}`, { method: 'DELETE' })
     setListings(prev => prev.filter(l => l.id !== id))
   }
 
-  // Review queue actions
   async function publishFromQueue(id: string) {
-    await fetch(`/api/admin/listings/${id}`, {
+    await adminFetch(`/api/admin/listings/${id}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ published: true }),
     })
     setQueue(prev => prev.filter(l => l.id !== id))
-    // Refresh main listings and stats
-    fetch('/api/admin/listings').then(r => r.json()).then(d => setListings(d.listings || [])).catch(() => {})
-    fetch('/api/admin/stats').then(r => r.json()).then(setStats).catch(() => {})
+    adminFetch('/api/admin/listings').then(r => r.json()).then(d => setListings(d.listings || [])).catch(() => {})
+    adminFetch('/api/admin/stats').then(r => r.json()).then(setStats).catch(() => {})
   }
 
   async function rejectFromQueue(id: string) {
     if (!confirm('Delete this listing permanently?')) return
-    await fetch(`/api/admin/listings/${id}`, { method: 'DELETE' })
+    await adminFetch(`/api/admin/listings/${id}`, { method: 'DELETE' })
     setQueue(prev => prev.filter(l => l.id !== id))
-    fetch('/api/admin/stats').then(r => r.json()).then(setStats).catch(() => {})
+    adminFetch('/api/admin/stats').then(r => r.json()).then(setStats).catch(() => {})
   }
 
   async function runImport() {
@@ -106,19 +135,15 @@ export default function AdminDashboard() {
     setImportResult('')
     try {
       const data = JSON.parse(importJson)
-      const res = await fetch('/api/import/listings', {
+      const res = await adminFetch('/api/import/listings', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${process.env.NEXT_PUBLIC_ADMIN_PASSWORD || 'splice2025'}`,
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       })
       const result = await res.json()
       setImportResult(JSON.stringify(result, null, 2))
-      // Refresh queue after import since new records come in as unpublished
       loadQueue()
-      fetch('/api/admin/stats').then(r => r.json()).then(setStats).catch(() => {})
+      adminFetch('/api/admin/stats').then(r => r.json()).then(setStats).catch(() => {})
     } catch (e) {
       setImportResult('Error: ' + String(e))
     } finally {
@@ -138,6 +163,9 @@ export default function AdminDashboard() {
             onChange={e => setPassword(e.target.value)}
             className="w-full bg-[#f0f0f0] border border-[#e8e8e8] rounded-xl px-4 py-3 text-[#1f1f1f] text-sm outline-none mb-4"
           />
+          {loginError && (
+            <p className="text-red-400 text-sm mb-4">{loginError}</p>
+          )}
           <button type="submit" className="w-full bg-[#0b5cff] text-white py-3 rounded-xl font-semibold">
             Login
           </button>
@@ -152,7 +180,7 @@ export default function AdminDashboard() {
         <div className="flex items-center justify-between mb-10">
           <h1 className="text-2xl font-bold text-[#1f1f1f]">Admin Dashboard</h1>
           <button
-            onClick={() => { sessionStorage.removeItem('ADMIN_AUTHED'); setAuthed(false) }}
+            onClick={logout}
             className="text-[#555555] hover:text-[#1f1f1f] text-sm transition-colors"
           >
             Logout
@@ -207,7 +235,7 @@ export default function AdminDashboard() {
               <tbody>
                 {queueLoading ? (
                   <tr>
-                    <td colSpan={4} className="text-[#777777] text-center py-8">Loading…</td>
+                    <td colSpan={4} className="text-[#777777] text-center py-8">Loading...</td>
                   </tr>
                 ) : queue.length === 0 ? (
                   <tr>

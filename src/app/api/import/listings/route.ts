@@ -1,6 +1,7 @@
 import { NextRequest } from 'next/server'
 import { z } from 'zod'
 import { slugify } from '@/lib/utils'
+import { verifyAdmin, unauthorizedResponse } from '@/lib/admin-auth'
 
 const BLACKLIST: string[] = [
   'roofing',
@@ -85,12 +86,7 @@ const recordSchema = z.object({
 })
 
 export async function POST(req: NextRequest) {
-  const authHeader = req.headers.get('authorization')
-  const adminSecret = process.env.ADMIN_SECRET || process.env.NEXTAUTH_SECRET
-
-  if (!authHeader || authHeader !== `Bearer ${adminSecret}`) {
-    return Response.json({ error: 'Unauthorized' }, { status: 401 })
-  }
+  if (!verifyAdmin(req)) return unauthorizedResponse()
 
   let records: unknown[]
   try {

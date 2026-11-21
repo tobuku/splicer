@@ -1,6 +1,9 @@
-import { NextResponse } from 'next/server'
+import { NextRequest, NextResponse } from 'next/server'
+import { verifyAdmin, unauthorizedResponse } from '@/lib/admin-auth'
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  if (!verifyAdmin(req)) return unauthorizedResponse()
+
   if (process.env.DATABASE_URL && !process.env.DATABASE_URL.includes('USER:PASSWORD')) {
     try {
       const { prisma } = await import('@/lib/prisma')
@@ -14,5 +17,5 @@ export async function GET() {
       return NextResponse.json({ total: 0, published: 0, pending: 0, leads: 0 })
     }
   }
-  return NextResponse.json({ total: 6, published: 4, pending: 2, leads: 0 })
+  return NextResponse.json({ total: 0, published: 0, pending: 0, leads: 0 })
 }

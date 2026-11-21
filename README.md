@@ -18,12 +18,13 @@ Open http://localhost:3000
 
 ## Stack
 
-- **Framework**: Next.js 15 (App Router)
+- **Framework**: Next.js 16 (App Router)
 - **Styling**: Tailwind CSS v4
 - **Animations**: GSAP
-- **Database**: PostgreSQL via Prisma 7
+- **Database**: PostgreSQL via Prisma 7 (Neon serverless)
 - **Forms**: react-hook-form + zod
-- **Hosting**: Vercel (recommended)
+- **Auth**: Server-side admin auth with JWT (jsonwebtoken) + timing-safe password check
+- **Hosting**: Vercel (auto-deploys on push to main)
 
 ---
 
@@ -33,11 +34,13 @@ Edit `.env.local` and fill in your values:
 
 ```
 DATABASE_URL="postgresql://user:password@host:5432/splicelist"
-NEXTAUTH_SECRET="generate-with-openssl-rand-base64-32"
+NEXTAUTH_SECRET="generate-with: openssl rand -base64 32"
 NEXTAUTH_URL="https://splicelist.com"
-ADMIN_SECRET="your-admin-import-secret"
-NEXT_PUBLIC_ADMIN_PASSWORD="your-admin-ui-password"
+ADMIN_SECRET="generate-with: openssl rand -base64 32"
 ```
+
+- `ADMIN_SECRET` is the password you type at `/admin` to log in. It also signs admin JWTs. Must be at least 16 characters. Keep it server-only — never use a `NEXT_PUBLIC_` prefix.
+- Set the same values in Vercel > Project > Settings > Environment Variables.
 
 Recommended free PostgreSQL: Neon (neon.tech) — serverless Postgres, free tier.
 
@@ -71,7 +74,7 @@ npm run db:studio      # Browse data visually
 /blog/[slug]                Blog article
 /listings/submit            Submit your business
 /pricing                    Pricing tiers
-/admin                      Admin dashboard (password-gated)
+/admin                      Admin dashboard
 ```
 
 ---
@@ -127,5 +130,6 @@ Set all env vars in Vercel > Project > Settings > Environment Variables.
 
 ## Admin
 
-Visit `/admin`. Dev password: `splice2025`
-Set `NEXT_PUBLIC_ADMIN_PASSWORD` in env for production.
+Visit `/admin` and enter the `ADMIN_SECRET` value from your environment. The login is validated server-side — the password never appears in the client JS bundle.
+
+On success, the server returns a signed JWT (12-hour expiry) stored in sessionStorage. All admin API routes verify this JWT before processing requests. Every admin route (`/api/admin/*` and `/api/import/listings`) rejects unauthenticated calls with 401.
