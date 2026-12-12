@@ -10,7 +10,6 @@ const posts = [
   {
     slug: 'fiber-optic-splicing-cost',
     category: 'Fiber Optic',
-    categoryColor: 'text-emerald-400 bg-emerald-400/10',
     title: 'Fiber Optic Splicing Cost Per Splice (2025 Guide)',
     excerpt:
       'Fusion splicing typically runs $50\u2013$150 per splice point depending on fiber type, access difficulty, and contractor. Here is what drives the cost.',
@@ -19,7 +18,6 @@ const posts = [
   {
     slug: 'how-to-choose-cable-splicing-contractor',
     category: 'Telecom',
-    categoryColor: 'text-blue-400 bg-blue-400/10',
     title: 'How to Choose a Cable Splicing Contractor',
     excerpt:
       'Certifications, equipment, and local experience matter. This guide walks you through what to verify before hiring a splice crew for your project.',
@@ -28,7 +26,6 @@ const posts = [
   {
     slug: 'copper-vs-fiber-cable-repair',
     category: 'Copper',
-    categoryColor: 'text-amber-400 bg-amber-400/10',
     title: 'Copper vs Fiber Cable Repair: Key Differences',
     excerpt:
       'Copper and fiber require completely different tooling, techniques, and technician skill sets. Understanding the difference saves time and money.',
@@ -43,9 +40,9 @@ export default function BlogPreview() {
     const ctx = gsap.context(() => {
       gsap.from('.blog-heading', {
         opacity: 0,
-        y: 20,
-        duration: 0.6,
-        ease: 'power3.out',
+        y: 16,
+        duration: 0.5,
+        ease: 'cubic-bezier(0.22, 1, 0.36, 1)',
         scrollTrigger: { trigger: ref.current, start: 'top 92%' },
       })
     }, ref)
@@ -53,17 +50,18 @@ export default function BlogPreview() {
   }, [])
 
   return (
-    <section ref={ref} className="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section ref={ref} className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="blog-heading flex items-center justify-between mb-12">
         <div>
-          <h2 className="text-3xl font-bold text-[#1f1f1f] mb-2">Cable Splicing Resources</h2>
-          <p className="text-[#555555]">Industry knowledge for contractors and project owners.</p>
+          <h2 className="text-3xl text-[#1f1b16] mb-2" style={{ fontWeight: 500 }}>Cable splicing resources</h2>
+          <p className="text-[#5e554a]">Industry knowledge for contractors and project owners.</p>
         </div>
         <Link
           href="/blog"
-          className="text-[var(--blue)] hover:text-[var(--blue-dark)] text-sm font-semibold transition-colors hidden sm:block"
+          className="text-[#8b5a21] hover:text-[#c07830] text-sm transition-colors duration-150 hidden sm:block"
+          style={{ fontWeight: 500 }}
         >
-          All Articles &rarr;
+          All articles &rarr;
         </Link>
       </div>
 
@@ -72,18 +70,23 @@ export default function BlogPreview() {
           <Link
             key={post.slug}
             href={`/blog/${post.slug}`}
-            className="blog-card group bg-white border border-[#e8e8e8] rounded-2xl p-6 hover:border-[#e0e0e0] transition-all duration-300 hover:-translate-y-1 flex flex-col"
+            className="blog-card group bg-white rounded-xl p-6 flex flex-col transition-colors duration-150"
+            style={{ border: '1px solid rgba(31,27,22,0.08)' }}
+            onMouseEnter={(e) => {
+              ;(e.currentTarget as HTMLElement).style.borderColor = 'rgba(31,27,22,0.16)'
+            }}
+            onMouseLeave={(e) => {
+              ;(e.currentTarget as HTMLElement).style.borderColor = 'rgba(31,27,22,0.08)'
+            }}
           >
-            <span
-              className={`inline-block px-3 py-1 rounded-full text-xs font-semibold ${post.categoryColor} mb-4 w-fit`}
-            >
+            <span className="text-xs text-[#7b7266] mb-4">
               {post.category}
             </span>
-            <h3 className="text-[#1f1f1f] font-bold text-lg leading-snug mb-3 group-hover:text-[var(--blue)] transition-colors flex-1">
+            <h3 className="text-[#1f1b16] text-lg leading-snug mb-3 group-hover:text-[#8b5a21] transition-colors duration-150 flex-1" style={{ fontWeight: 500 }}>
               {post.title}
             </h3>
-            <p className="text-[#555555] text-sm leading-relaxed mb-5">{post.excerpt}</p>
-            <div className="text-[#777777] text-xs">{post.readTime}</div>
+            <p className="text-[#5e554a] text-sm leading-relaxed mb-5">{post.excerpt}</p>
+            <div className="text-[#7b7266] text-xs">{post.readTime}</div>
           </Link>
         ))}
       </div>

@@ -74,12 +74,12 @@ export default function Header() {
                 className={`relative px-4 py-2 text-sm font-medium transition-colors duration-200 group/navlink ${
                   transparent
                     ? isActive ? 'text-white' : 'text-white/80 hover:text-white'
-                    : isActive ? 'text-[#0b5cff]' : 'text-[#555555] hover:text-[#1f1f1f]'
+                    : isActive ? 'text-[#8b5a21]' : 'text-[#5e554a] hover:text-[#1f1b16]'
                 }`}
               >
                 {item.label}
                 <span
-                  className={`absolute bottom-0 left-4 right-4 h-px bg-[#0b5cff] transition-all duration-300 ${
+                  className={`absolute bottom-0 left-4 right-4 h-px bg-[#c07830] transition-all duration-300 ${
                     isActive
                       ? 'opacity-100 scale-x-100'
                       : 'opacity-0 scale-x-0 group-hover/navlink:opacity-100 group-hover/navlink:scale-x-100'
@@ -95,13 +95,14 @@ export default function Header() {
         <div className="hidden md:flex items-center gap-3">
           <Link
             href="/listings/submit"
-            className={`text-sm transition-colors duration-200 ${transparent ? 'text-white/80 hover:text-white' : 'text-[#555555] hover:text-[#1f1f1f]'}`}
+            className={`text-sm transition-colors duration-150 ${transparent ? 'text-white/80 hover:text-white' : 'text-[#5e554a] hover:text-[#1f1b16]'}`}
           >
             List Your Business
           </Link>
           <Link
             href="/search"
-            className="bg-[#0b5cff] hover:bg-[#0946cc] text-white px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 shadow-[0_0_20px_rgba(11,92,255,0.4)] hover:shadow-[0_0_28px_rgba(11,92,255,0.55)]"
+            className="bg-[#c07830] hover:bg-[#a8682a] text-white px-4 py-2 rounded-lg text-sm transition-colors duration-150"
+            style={{ fontWeight: 500 }}
           >
             Find a Contractor
           </Link>
@@ -138,8 +139,8 @@ export default function Header() {
             onClick={() => setOpen(false)}
             className={`block px-4 py-3 rounded-lg text-sm font-medium transition-colors duration-200 ${
               pathname === item.href
-                ? 'text-[#0b5cff] bg-[#0b5cff]/10'
-                : 'text-[#555555] hover:text-[#1f1f1f] hover:bg-[#f5f5f5]'
+                ? 'text-[#8b5a21] bg-[#8b5a21]/10'
+                : 'text-[#5e554a] hover:text-[#1f1b16] hover:bg-[#f5f3ef]'
             }`}
           >
             {item.label}
@@ -149,14 +150,15 @@ export default function Header() {
           <Link
             href="/listings/submit"
             onClick={() => setOpen(false)}
-            className="block px-4 py-3 rounded-lg text-sm text-[#555555] hover:text-[#1f1f1f] hover:bg-[#f5f5f5] transition-colors"
+            className="block px-4 py-3 rounded-lg text-sm text-[#5e554a] hover:text-[#1f1b16] hover:bg-[#f5f3ef] transition-colors"
           >
             List Your Business
           </Link>
           <Link
             href="/search"
             onClick={() => setOpen(false)}
-            className="block bg-[#0b5cff] text-white px-4 py-3 rounded-lg text-sm font-semibold text-center shadow-[0_0_16px_rgba(11,92,255,0.35)]"
+            className="block bg-[#c07830] text-white px-4 py-3 rounded-lg text-sm text-center transition-colors"
+            style={{ fontWeight: 500 }}
           >
             Find a Contractor
           </Link>

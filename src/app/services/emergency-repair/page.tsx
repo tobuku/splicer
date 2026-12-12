@@ -39,7 +39,7 @@ export default function EmergencyRepairPage() {
             <div className="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 text-amber-400 px-4 py-1.5 rounded-full text-sm font-medium mb-5">
               24/7 Emergency Response
             </div>
-            <h1 className="text-4xl sm:text-5xl font-bold text-[#1f1f1f] leading-tight mb-5">
+            <h1 className="text-4xl sm:text-5xl font-medium text-[#1f1f1f] leading-tight mb-5">
               Emergency Cable &amp; Fiber Optic Repair Services
             </h1>
             <p className="text-lg text-[#555555] leading-relaxed mb-8">
@@ -53,11 +53,11 @@ export default function EmergencyRepairPage() {
 
           {/* Emergency types */}
           <section>
-            <h2 className="text-2xl font-bold text-[#1f1f1f] mb-6">Types of Cable Emergencies We Cover</h2>
+            <h2 className="text-2xl font-medium text-[#1f1f1f] mb-6">Types of Cable Emergencies We Cover</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {emergencyTypes.map((item) => (
                 <div key={item.title} className="bg-white border border-amber-500/20 rounded-xl p-5">
-                  <h3 className="text-amber-400 font-semibold mb-2">{item.title}</h3>
+                  <h3 className="text-amber-400 font-medium mb-2">{item.title}</h3>
                   <p className="text-[#555555] text-sm leading-relaxed">{item.desc}</p>
                 </div>
               ))}
@@ -66,7 +66,7 @@ export default function EmergencyRepairPage() {
 
           {/* What counts as an emergency */}
           <section>
-            <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">What Qualifies as a Cable Emergency?</h2>
+            <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">What Qualifies as a Cable Emergency?</h2>
             <p className="text-[#555555] leading-relaxed mb-4">
               A cable emergency is any failure that causes immediate service disruption, financial loss, or public safety risk. In practice, this means any event where waiting for a standard work order — which could take days — is not an option.
             </p>
@@ -80,7 +80,7 @@ export default function EmergencyRepairPage() {
 
           {/* How to get help */}
           <section>
-            <h2 className="text-2xl font-bold text-[#1f1f1f] mb-5">How to Get Emergency Cable Repair Fast</h2>
+            <h2 className="text-2xl font-medium text-[#1f1f1f] mb-5">How to Get Emergency Cable Repair Fast</h2>
             <div className="space-y-4">
               {[
                 {
@@ -105,9 +105,9 @@ export default function EmergencyRepairPage() {
                 },
               ].map((step) => (
                 <div key={step.num} className="flex gap-4 bg-white border border-[#e8e8e8] rounded-xl p-4">
-                  <span className="text-3xl font-black text-amber-500/30 leading-none w-8 shrink-0">{step.num}</span>
+                  <span className="text-3xl font-medium text-amber-500/30 leading-none w-8 shrink-0">{step.num}</span>
                   <div>
-                    <div className="text-[#1f1f1f] font-semibold mb-1">{step.title}</div>
+                    <div className="text-[#1f1f1f] font-medium mb-1">{step.title}</div>
                     <div className="text-[#555555] text-sm">{step.desc}</div>
                   </div>
                 </div>
@@ -117,7 +117,7 @@ export default function EmergencyRepairPage() {
 
           {/* What to tell the contractor */}
           <section>
-            <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">What to Tell the Contractor</h2>
+            <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">What to Tell the Contractor</h2>
             <p className="text-[#555555] leading-relaxed mb-5">
               Getting accurate information to the contractor upfront saves time and ensures they arrive with the right tools. Before you call, gather as much of the following as possible:
             </p>
@@ -130,9 +130,9 @@ export default function EmergencyRepairPage() {
                 { label: 'Cause of damage', detail: 'Excavation strike, vehicle accident, storm damage, or unknown. This helps the contractor know what they may be walking into.' },
               ].map((item) => (
                 <li key={item.label} className="flex gap-4 bg-white border border-[#e8e8e8] rounded-xl p-4">
-                  <span className="text-amber-400 mt-0.5 shrink-0 font-bold">&#8594;</span>
+                  <span className="text-amber-400 mt-0.5 shrink-0 font-medium">&#8594;</span>
                   <div>
-                    <div className="text-[#1f1f1f] font-semibold text-sm mb-1">{item.label}</div>
+                    <div className="text-[#1f1f1f] font-medium text-sm mb-1">{item.label}</div>
                     <div className="text-[#555555] text-sm">{item.detail}</div>
                   </div>
                 </li>
@@ -142,7 +142,7 @@ export default function EmergencyRepairPage() {
 
           {/* Internal links */}
           <section className="border-t border-[#e8e8e8] pt-10">
-            <h3 className="text-[#1f1f1f] font-semibold mb-4">Related Services</h3>
+            <h3 className="text-[#1f1f1f] font-medium mb-4">Related Services</h3>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/fiber-optic-splicing"
@@ -158,13 +158,13 @@ export default function EmergencyRepairPage() {
               </Link>
               <Link
                 href="/telecom-cable-splicing"
-                className="bg-white border border-[#e8e8e8] text-[#555555] hover:text-blue-400 px-4 py-2 rounded-lg text-sm transition-all"
+                className="bg-white border border-[#e8e8e8] text-[#555555] hover:text-[#8b5a21] px-4 py-2 rounded-lg text-sm transition-all"
               >
                 Telecom Splicing
               </Link>
               <Link
                 href="/search"
-                className="bg-white border border-[#e8e8e8] text-[#555555] hover:text-[#0b5cff] px-4 py-2 rounded-lg text-sm transition-all"
+                className="bg-white border border-[#e8e8e8] text-[#555555] hover:text-[#8b5a21] px-4 py-2 rounded-lg text-sm transition-all"
               >
                 Search All Contractors
               </Link>

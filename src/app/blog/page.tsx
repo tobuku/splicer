@@ -77,7 +77,7 @@ export default function BlogPage() {
     <div className="pt-28 pb-20 min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-12">
-          <h1 className="text-4xl font-bold text-[#1f1f1f] mb-4">Cable Splicing Resources &amp; Guides</h1>
+          <h1 className="text-4xl font-medium text-[#1f1f1f] mb-4">Cable Splicing Resources &amp; Guides</h1>
           <p className="text-[#555555] text-lg">Industry knowledge for contractors, project owners, and telecom engineers.</p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -85,12 +85,12 @@ export default function BlogPage() {
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className="group bg-white border border-[#e8e8e8] hover:border-[#e0e0e0] rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 flex flex-col"
+              className="group bg-white border border-[#e8e8e8] hover:border-[#e0e0e0] rounded-2xl p-6 transition-all duration-150 flex flex-col"
             >
               <span className={`inline-block px-3 py-1 rounded-full text-xs font-semibold border ${post.categoryColor} mb-4 w-fit`}>
                 {post.category}
               </span>
-              <h2 className="text-[#1f1f1f] font-bold text-lg leading-snug mb-3 group-hover:text-[#0b5cff] transition-colors flex-1">
+              <h2 className="text-[#1f1f1f] font-medium text-lg leading-snug mb-3 group-hover:text-[#8b5a21] transition-colors flex-1">
                 {post.title}
               </h2>
               <p className="text-[#555555] text-sm leading-relaxed mb-5">{post.excerpt}</p>

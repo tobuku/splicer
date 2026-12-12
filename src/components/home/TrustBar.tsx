@@ -6,10 +6,10 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
 
 const signals = [
-  { icon: '\u2713', label: 'BICSI Certified Contractors' },
-  { icon: '\u2713', label: 'OSHA-Compliant Crews' },
-  { icon: '\u2713', label: 'Licensed & Insured' },
-  { icon: '\u2713', label: 'Nationwide Coverage' },
+  { label: 'BICSI Certified Contractors' },
+  { label: 'OSHA-Compliant Crews' },
+  { label: 'Licensed & Insured' },
+  { label: 'Nationwide Coverage' },
 ]
 
 export default function TrustBar() {
@@ -19,11 +19,10 @@ export default function TrustBar() {
     const ctx = gsap.context(() => {
       gsap.from('.trust-item', {
         opacity: 0,
-        y: 20,
-        scale: 0.9,
-        stagger: 0.12,
-        duration: 0.6,
-        ease: 'back.out(1.4)',
+        y: 12,
+        stagger: 0.06,
+        duration: 0.4,
+        ease: 'cubic-bezier(0.22, 1, 0.36, 1)',
         scrollTrigger: { trigger: ref.current, start: 'top 92%' },
       })
     }, ref)
@@ -31,13 +30,15 @@ export default function TrustBar() {
   }, [])
 
   return (
-    <div ref={ref} className="bg-white border-y border-[#e8e8e8]/60 py-4">
+    <div ref={ref} className="border-y py-4" style={{ borderColor: 'rgba(31,27,22,0.08)' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap justify-center gap-6 sm:gap-10">
           {signals.map((s, i) => (
             <div key={i} className="trust-item flex items-center gap-2">
-              <span className="text-[var(--blue)] font-bold text-sm">{s.icon}</span>
-              <span className="text-[#555555] text-sm font-medium">{s.label}</span>
+              <svg className="w-4 h-4 text-[#c07830] shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span className="text-[#5e554a] text-sm" style={{ fontWeight: 500 }}>{s.label}</span>
             </div>
           ))}
         </div>

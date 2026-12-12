@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --blue: #0b5cff;
-  --blue-dark: #0946cc;
-  --amber: #f59e0b;
-  --text-primary: #1f1f1f;
-  --text-secondary: #555555;
+  --accent: #c07830;
+  --accent-dark: #8b5a21;
+  --accent-hover: #a8682a;
+  --text-primary: #1f1b16;
+  --text-secondary: #5e554a;
+  --text-muted: #7b7266;
 }
 
 @theme inline {
-  --color-blue: var(--blue);
-  --color-blue-dark: var(--blue-dark);
-  --color-amber: var(--amber);
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
 }
 
 * {
@@ -41,28 +41,9 @@ body {
 
 /* Scrollbar */
 ::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #f0f0f0; }
-::-webkit-scrollbar-thumb { background: #cccccc; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #0b5cff; }
-
-@keyframes pulse-ring {
-  0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5); }
-  70% { box-shadow: 0 0 0 12px rgba(245, 158, 11, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
-}
-
-@keyframes pulse-border {
-  0%, 100% { border-color: rgba(245, 158, 11, 0.3); }
-  50% { border-color: rgba(245, 158, 11, 0.7); }
-}
-
-.pulse-ring {
-  animation: pulse-ring 2s infinite;
-}
-
-.pulse-border {
-  animation: pulse-border 2s ease-in-out infinite;
-}
+::-webkit-scrollbar-track { background: #f3f1ed; }
+::-webkit-scrollbar-thumb { background: #c4bfb6; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
 @keyframes scroll-x {
   0% { transform: translateX(0); }

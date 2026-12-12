@@ -26,9 +26,9 @@ export default function IndustryGallery() {
     const ctx = gsap.context(() => {
       gsap.from('.ig-heading', {
         opacity: 0,
-        y: 25,
-        duration: 0.6,
-        ease: 'power3.out',
+        y: 16,
+        duration: 0.5,
+        ease: 'cubic-bezier(0.22, 1, 0.36, 1)',
         scrollTrigger: { trigger: ref.current, start: 'top 92%' },
       })
     }, ref)
@@ -36,14 +36,14 @@ export default function IndustryGallery() {
   }, [])
 
   return (
-    <section ref={ref} className="py-14 bg-[#1a1a3e]">
+    <section ref={ref} className="py-16" style={{ background: '#161412' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="ig-heading mb-8 text-center">
-          <h2 className="text-2xl sm:text-3xl font-bold text-white/90 mb-2">
-            Built for the Industry
+          <h2 className="text-2xl sm:text-3xl text-[#efe9de] mb-2" style={{ fontWeight: 500 }}>
+            Built for the industry
           </h2>
-          <p className="text-white/50 text-sm max-w-xl mx-auto">
-            From central offices to cable vaults — SpliceList is the directory built by people who know what a 66-block looks like.
+          <p className="text-[#8a847a] text-sm max-w-xl mx-auto">
+            From central offices to cable vaults &mdash; the directory built by people who know what a 66-block looks like.
           </p>
         </div>
       </div>
@@ -52,14 +52,15 @@ export default function IndustryGallery() {
           {[...photos, ...photos].map((photo, i) => (
             <div
               key={`${photo.src}-${i}`}
-              className="shrink-0 w-64 h-44 rounded-lg overflow-hidden ring-1 ring-white/10"
+              className="shrink-0 w-64 h-44 rounded-lg overflow-hidden"
+              style={{ border: '1px solid rgba(239,233,222,0.06)' }}
             >
               <Image
                 src={photo.src}
                 alt={photo.alt}
                 width={256}
                 height={176}
-                className="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity duration-300"
+                className="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity duration-150"
               />
             </div>
           ))}

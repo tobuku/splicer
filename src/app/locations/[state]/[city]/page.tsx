@@ -66,7 +66,7 @@ export default async function CityPage({ params }: Props) {
             <span className="text-[#555555]">{cityName}</span>
           </nav>
 
-          <h1 className="text-3xl sm:text-4xl font-bold text-[#1f1f1f] mb-4 leading-tight">
+          <h1 className="text-3xl sm:text-4xl font-medium text-[#1f1f1f] mb-4 leading-tight">
             Fiber Optic &amp; Cable Splicing Contractors in {cityName}, {stateName}
           </h1>
 
@@ -80,7 +80,7 @@ export default async function CityPage({ params }: Props) {
 
           <div className="space-y-8 text-[#555555] leading-relaxed">
             <section>
-              <h2 className="text-2xl font-bold text-[#1f1f1f] mb-3">
+              <h2 className="text-2xl font-medium text-[#1f1f1f] mb-3">
                 Cable Splicing Services in {cityName}
               </h2>
               <p>
@@ -92,7 +92,7 @@ export default async function CityPage({ params }: Props) {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-[#1f1f1f] mb-3">
+              <h2 className="text-2xl font-medium text-[#1f1f1f] mb-3">
                 Fiber Optic Splicing in {cityName}, {stateName}
               </h2>
               <p>
@@ -101,7 +101,7 @@ export default async function CityPage({ params }: Props) {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-[#1f1f1f] mb-3">
+              <h2 className="text-2xl font-medium text-[#1f1f1f] mb-3">
                 Copper &amp; Telecom Splicing in {cityName}
               </h2>
               <p>
@@ -110,7 +110,7 @@ export default async function CityPage({ params }: Props) {
             </section>
 
             <section>
-              <h2 className="text-2xl font-bold text-[#1f1f1f] mb-3">Emergency Cable Repair in {cityName}</h2>
+              <h2 className="text-2xl font-medium text-[#1f1f1f] mb-3">Emergency Cable Repair in {cityName}</h2>
               <p>
                 Cable cuts, storm damage, and excavation strikes require fast response. Several contractors in the {cityName} area offer 24/7 emergency splicing services with rapid mobilization. These crews carry portable fusion splicers, OTDR equipment, and closure hardware to restore service on-site without waiting for a material delivery.
               </p>
@@ -118,11 +118,11 @@ export default async function CityPage({ params }: Props) {
           </div>
 
           <div className="mt-12 border-t border-[#e8e8e8] pt-8">
-            <h3 className="text-[#1f1f1f] font-semibold mb-4">Related Pages</h3>
+            <h3 className="text-[#1f1f1f] font-medium mb-4">Related Pages</h3>
             <div className="flex flex-wrap gap-3">
               <Link
                 href={`/locations/${stateSlug}`}
-                className="bg-white border border-[#e8e8e8] text-[#555555] hover:text-[#0b5cff] px-4 py-2 rounded-lg text-sm transition-all"
+                className="bg-white border border-[#e8e8e8] text-[#555555] hover:text-[#8b5a21] px-4 py-2 rounded-lg text-sm transition-all"
               >
                 All Contractors in {stateName}
               </Link>
@@ -134,7 +134,7 @@ export default async function CityPage({ params }: Props) {
               </Link>
               <Link
                 href="/telecom-cable-splicing"
-                className="bg-white border border-[#e8e8e8] text-[#555555] hover:text-blue-400 px-4 py-2 rounded-lg text-sm transition-all"
+                className="bg-white border border-[#e8e8e8] text-[#555555] hover:text-[#8b5a21] px-4 py-2 rounded-lg text-sm transition-all"
               >
                 Telecom Cable Splicing
               </Link>

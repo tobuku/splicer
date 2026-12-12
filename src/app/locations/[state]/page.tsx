@@ -44,7 +44,7 @@ export default async function StatePage({ params }: Props) {
             <span className="text-[#555555]">{stateName}</span>
           </nav>
 
-          <h1 className="text-4xl font-bold text-[#1f1f1f] mb-4">
+          <h1 className="text-4xl font-medium text-[#1f1f1f] mb-4">
             Cable Splicing Contractors in {stateName}
           </h1>
           <p className="text-[#555555] text-lg mb-8">
@@ -53,20 +53,20 @@ export default async function StatePage({ params }: Props) {
 
           <Link
             href={`/search?state=${stateSlug}`}
-            className="inline-flex items-center gap-2 bg-[#0b5cff] hover:bg-[#0946cc] text-[#1f1f1f] px-6 py-3 rounded-xl text-sm font-semibold transition-all mb-12"
+            className="inline-flex items-center gap-2 bg-[#c07830] hover:bg-[#a8682a] text-white px-6 py-3 rounded-xl text-sm font-medium transition-colors duration-150 mb-12"
           >
             View All Contractors in {stateName}
           </Link>
 
           {cities.length > 0 && (
             <>
-              <h2 className="text-2xl font-bold text-[#1f1f1f] mb-6">Browse by City</h2>
+              <h2 className="text-2xl font-medium text-[#1f1f1f] mb-6">Browse by City</h2>
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 mb-12">
                 {cities.map((city) => (
                   <Link
                     key={`${city.city}-${city.state}`}
                     href={`/locations/${stateSlug}/${city.city.toLowerCase().replace(/\s+/g, '-')}`}
-                    className="bg-white border border-[#e8e8e8] hover:border-[#0b5cff]/40 hover:text-[#0b5cff] text-[#555555] rounded-xl px-4 py-3 text-sm font-medium transition-all text-center"
+                    className="bg-white border border-[#e8e8e8] hover:border-[#c07830]/40 hover:text-[#8b5a21] text-[#555555] rounded-xl px-4 py-3 text-sm font-medium transition-all text-center"
                   >
                     {city.city}
                   </Link>
@@ -75,7 +75,7 @@ export default async function StatePage({ params }: Props) {
             </>
           )}
 
-          <h2 className="text-xl font-bold text-[#1f1f1f] mb-4">Services in {stateName}</h2>
+          <h2 className="text-xl font-medium text-[#1f1f1f] mb-4">Services in {stateName}</h2>
           <div className="flex flex-wrap gap-3">
             {[
               { label: 'Fiber Optic Splicing', cat: 'FIBER' },

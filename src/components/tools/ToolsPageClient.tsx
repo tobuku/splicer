@@ -32,11 +32,12 @@ export default function ToolsPageClient({ categories, tools }: Props) {
       <div className="flex flex-wrap gap-2 mb-10">
         <button
           onClick={() => setActive('all')}
-          className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+          className={`px-4 py-2 rounded-lg text-sm transition-colors duration-150 ${
             active === 'all'
-              ? 'bg-[#0b5cff] text-white'
-              : 'bg-white border border-[#e8e8e8] text-[#555555] hover:border-gray-400 hover:text-[#1f1f1f]'
+              ? 'bg-[#c07830] text-white'
+              : 'bg-white text-[#5e554a] hover:text-[#1f1b16]'
           }`}
+          style={active !== 'all' ? { border: '1px solid rgba(31,27,22,0.08)' } : undefined}
         >
           All Equipment
         </button>
@@ -44,10 +45,10 @@ export default function ToolsPageClient({ categories, tools }: Props) {
           <button
             key={cat.id}
             onClick={() => setActive(cat.id)}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+            className={`px-4 py-2 rounded-lg text-sm transition-colors duration-150 ${
               active === cat.id
-                ? 'bg-[#0b5cff] text-white'
-                : 'bg-white border border-[#e8e8e8] text-[#555555] hover:border-gray-400 hover:text-[#1f1f1f]'
+                ? 'bg-[#c07830] text-white'
+                : 'bg-white text-[#5e554a] hover:text-[#1f1b16]'
             }`}
           >
             {cat.label}

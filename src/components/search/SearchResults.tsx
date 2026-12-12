@@ -84,10 +84,10 @@ export default function SearchResults({ city, state, category: initCat, page = 1
           <button
             key={c.value}
             onClick={() => updateFilter(c.value)}
-            className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+            className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-150 ${
               category === c.value
-                ? 'bg-[#0b5cff] text-white'
-                : 'bg-white border border-[#e8e8e8] text-[#555555] hover:border-slate-500'
+                ? 'bg-[#c07830] text-white'
+                : 'bg-white border border-[#e8e8e8] text-[#5e554a] hover:border-slate-500'
             }`}
           >
             {c.label}
@@ -95,15 +95,15 @@ export default function SearchResults({ city, state, category: initCat, page = 1
         ))}
         <button
           onClick={() => setEmergency(!emergency)}
-          className={`px-4 py-2 rounded-lg text-sm font-medium transition-all border ${
+          className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-150 border ${
             emergency
               ? 'bg-amber-500/10 border-amber-500/40 text-amber-400'
-              : 'bg-white border-[#e8e8e8] text-[#555555] hover:border-slate-500'
+              : 'bg-white border-[#e8e8e8] text-[#5e554a] hover:border-slate-500'
           }`}
         >
           24/7 Emergency
         </button>
-        <span className="text-[#777777] text-sm ml-auto">{total} contractors found</span>
+        <span className="text-[#7b7266] text-sm ml-auto">{total} contractors found</span>
       </div>
 
       {/* Loading skeleton */}
@@ -132,9 +132,9 @@ export default function SearchResults({ city, state, category: initCat, page = 1
       {/* Empty state */}
       {!loading && listings.length === 0 && (
         <div className="text-center py-20">
-          <div className="text-[#777777] text-5xl mb-4">&#8212;</div>
-          <h3 className="text-[#1f1f1f] font-semibold text-lg mb-2">No contractors found</h3>
-          <p className="text-[#555555] text-sm mb-6">
+          <div className="text-[#7b7266] text-5xl mb-4">&#8212;</div>
+          <h3 className="text-[#1f1b16] text-lg mb-2" style={{ fontWeight: 500 }}>No contractors found</h3>
+          <p className="text-[#5e554a] text-sm mb-6">
             Try a different city, state, or service type.
           </p>
         </div>

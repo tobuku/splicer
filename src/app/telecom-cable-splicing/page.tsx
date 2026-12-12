@@ -46,7 +46,7 @@ export default function TelecomCableSplicingPage() {
             <div className="inline-flex items-center gap-2 bg-blue-500/10 border border-blue-500/30 text-blue-400 px-3 py-1.5 rounded-full text-xs font-medium mb-5">
               Telecom Cable Splicing
             </div>
-            <h1 className="text-4xl sm:text-5xl font-bold text-[#1f1f1f] mb-5 leading-tight">
+            <h1 className="text-4xl sm:text-5xl font-medium text-[#1f1f1f] mb-5 leading-tight">
               Telecom Cable Splicing Contractors
             </h1>
             <p className="text-lg text-[#555555] mb-8 leading-relaxed">
@@ -73,7 +73,7 @@ export default function TelecomCableSplicingPage() {
               { src: '/images/co/IMG_9720.JPG', alt: 'Primary test console and communications panel' },
             ].map((photo) => (
               <div key={photo.src} className="rounded-lg overflow-hidden aspect-square">
-                <Image src={photo.src} alt={photo.alt} width={240} height={240} className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+                <Image src={photo.src} alt={photo.alt} width={240} height={240} className="w-full h-full object-cover hover:scale-105 transition-transform duration-150" />
               </div>
             ))}
           </div>
@@ -84,7 +84,7 @@ export default function TelecomCableSplicingPage() {
 
           {/* What is telecom cable splicing */}
           <section>
-            <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">What Is Telecom Cable Splicing?</h2>
+            <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">What Is Telecom Cable Splicing?</h2>
             <p className="text-[#555555] leading-relaxed mb-4">
               Telecom cable splicing is the process of joining telecommunications cables — which may carry
               copper pairs, fiber strands, or a combination — at splice points throughout the outside plant
@@ -108,7 +108,7 @@ export default function TelecomCableSplicingPage() {
 
           {/* OSP vs ISP */}
           <section>
-            <h2 className="text-2xl font-bold text-[#1f1f1f] mb-6">OSP vs. ISP Splicing</h2>
+            <h2 className="text-2xl font-medium text-[#1f1f1f] mb-6">OSP vs. ISP Splicing</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {[
                 {
@@ -138,7 +138,7 @@ export default function TelecomCableSplicingPage() {
                   key={item.type}
                   className={`bg-white border border-${item.color}-500/20 rounded-xl p-5`}
                 >
-                  <h3 className={`text-${item.color}-400 font-bold text-lg mb-4`}>{item.type}</h3>
+                  <h3 className={`text-${item.color}-400 font-medium text-lg mb-4`}>{item.type}</h3>
                   <ul className="space-y-2">
                     {item.points.map((p) => (
                       <li key={p} className="text-[#555555] text-sm flex items-start gap-2">
@@ -153,7 +153,7 @@ export default function TelecomCableSplicingPage() {
 
           {/* Central Office Environment */}
           <section>
-            <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">Inside the Central Office</h2>
+            <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">Inside the Central Office</h2>
             <p className="text-[#555555] leading-relaxed mb-5">
               ISP splice work happens inside controlled central office environments — surrounded by switching
               equipment, distribution frames, and test systems that every telecom splicer recognizes on sight.
@@ -191,7 +191,7 @@ export default function TelecomCableSplicingPage() {
 
           {/* Common Services */}
           <section>
-            <h2 className="text-2xl font-bold text-[#1f1f1f] mb-5">Common Telecom Splicing Services</h2>
+            <h2 className="text-2xl font-medium text-[#1f1f1f] mb-5">Common Telecom Splicing Services</h2>
             <p className="text-[#555555] leading-relaxed mb-5">
               Telecom splice contractors handle the full range of outside plant and inside plant work that
               keeps carrier networks running. The following service categories represent the most frequently
@@ -221,7 +221,7 @@ export default function TelecomCableSplicingPage() {
 
           {/* When to hire */}
           <section>
-            <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">
+            <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">
               When Do You Need a Telecom Splicing Contractor?
             </h2>
             <p className="text-[#555555] leading-relaxed mb-5">
@@ -251,7 +251,7 @@ export default function TelecomCableSplicingPage() {
                 <li key={item.title} className="flex gap-4 bg-white border border-[#e8e8e8] rounded-xl p-4">
                   <span className="text-blue-400 mt-0.5 shrink-0">&#8594;</span>
                   <div>
-                    <div className="text-[#1f1f1f] font-semibold text-sm mb-1">{item.title}</div>
+                    <div className="text-[#1f1f1f] font-medium text-sm mb-1">{item.title}</div>
                     <div className="text-[#555555] text-sm">{item.desc}</div>
                   </div>
                 </li>
@@ -261,7 +261,7 @@ export default function TelecomCableSplicingPage() {
 
           {/* What to look for */}
           <section>
-            <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">
+            <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">
               What to Look for in a Telecom Splicing Contractor
             </h2>
             <p className="text-[#555555] leading-relaxed mb-5">
@@ -299,7 +299,7 @@ export default function TelecomCableSplicingPage() {
                 >
                   <span className="text-blue-400 mt-0.5 shrink-0">&#10003;</span>
                   <div>
-                    <div className="text-[#1f1f1f] font-semibold text-sm mb-1">{item.title}</div>
+                    <div className="text-[#1f1f1f] font-medium text-sm mb-1">{item.title}</div>
                     <div className="text-[#555555] text-sm">{item.desc}</div>
                   </div>
                 </li>
@@ -309,7 +309,7 @@ export default function TelecomCableSplicingPage() {
 
           {/* FAQs */}
           <section>
-            <h2 className="text-2xl font-bold text-[#1f1f1f] mb-6">Frequently Asked Questions</h2>
+            <h2 className="text-2xl font-medium text-[#1f1f1f] mb-6">Frequently Asked Questions</h2>
             <div className="space-y-4">
               {[
                 {
@@ -334,7 +334,7 @@ export default function TelecomCableSplicingPage() {
                 },
               ].map((faq) => (
                 <div key={faq.q} className="bg-white border border-[#e8e8e8] rounded-xl p-5">
-                  <h3 className="text-[#1f1f1f] font-semibold mb-2">{faq.q}</h3>
+                  <h3 className="text-[#1f1f1f] font-medium mb-2">{faq.q}</h3>
                   <p className="text-[#555555] text-sm leading-relaxed">{faq.a}</p>
                 </div>
               ))}
@@ -342,8 +342,8 @@ export default function TelecomCableSplicingPage() {
           </section>
 
           {/* CTA */}
-          <section className="bg-gradient-to-r from-blue-900/20 to-[#0b5cff]/10 border border-blue-500/20 rounded-2xl p-8 text-center">
-            <h2 className="text-2xl font-bold text-[#1f1f1f] mb-3">
+          <section className="bg-gradient-to-r from-blue-900/20 to-[#c07830]/10 border border-blue-500/20 rounded-2xl p-8 text-center">
+            <h2 className="text-2xl font-medium text-[#1f1f1f] mb-3">
               Need a Telecom Splice Crew for Your Project?
             </h2>
             <p className="text-[#555555] mb-6 max-w-lg mx-auto">
@@ -352,7 +352,7 @@ export default function TelecomCableSplicingPage() {
             </p>
             <Link
               href="/search?category=TELECOM"
-              className="inline-flex items-center gap-2 bg-[#0b5cff] hover:bg-[#0946cc] text-white px-6 py-3 rounded-xl font-semibold text-sm transition-colors"
+              className="inline-flex items-center gap-2 bg-[#c07830] hover:bg-[#a8682a] text-white px-6 py-3 rounded-xl font-medium text-sm transition-colors duration-150"
             >
               Search Telecom Contractors
             </Link>
@@ -360,7 +360,7 @@ export default function TelecomCableSplicingPage() {
 
           {/* Internal links */}
           <section className="border-t border-[#e8e8e8] pt-10">
-            <h2 className="text-xl font-bold text-[#1f1f1f] mb-5">Related Splicing Services</h2>
+            <h2 className="text-xl font-medium text-[#1f1f1f] mb-5">Related Splicing Services</h2>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/fiber-optic-splicing"
@@ -376,7 +376,7 @@ export default function TelecomCableSplicingPage() {
               </Link>
               <Link
                 href="/search"
-                className="bg-white border border-[#e8e8e8] text-[#555555] hover:border-blue-500/40 hover:text-blue-400 px-4 py-2 rounded-lg text-sm transition-all"
+                className="bg-white border border-[#e8e8e8] text-[#555555] hover:border-[#c07830]/40 hover:text-[#8b5a21] px-4 py-2 rounded-lg text-sm transition-all"
               >
                 Search All Contractors &#8594;
               </Link>

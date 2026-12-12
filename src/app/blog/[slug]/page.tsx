@@ -36,7 +36,7 @@ const articles: Record<string, Omit<Article, 'slug'>> = {
         </p>
 
         <section>
-          <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">How We Got a Section of It</h2>
+          <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">How We Got a Section of It</h2>
           <p className="mb-4">
             Working as a cable splicer in Hawaii puts you closer to submarine cable infrastructure than most people will ever get. Hawaii sits at the crossroads of multiple transpacific cable systems - the islands are both a landing point and a waystation for cables running between the US mainland, Japan, the Philippines, Guam, and beyond.
           </p>
@@ -46,7 +46,7 @@ const articles: Record<string, Omit<Article, 'slug'>> = {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">The Cable Cross-Section: Layer by Layer</h2>
+          <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">The Cable Cross-Section: Layer by Layer</h2>
           <div className="rounded-2xl overflow-hidden my-6 shadow-md">
             <Image
               src="/images/fiber/IMG_0413.JPG"
@@ -84,7 +84,7 @@ const articles: Record<string, Omit<Article, 'slug'>> = {
               },
             ].map((item) => (
               <div key={item.layer} className="bg-white border border-[#e8e8e8] rounded-xl p-5">
-                <h3 className={`font-bold mb-2 ${item.color}`}>{item.layer}</h3>
+                <h3 className={`font-medium mb-2 ${item.color}`}>{item.layer}</h3>
                 <p className="text-sm leading-relaxed">{item.desc}</p>
               </div>
             ))}
@@ -92,7 +92,7 @@ const articles: Record<string, Omit<Article, 'slug'>> = {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">A Few Fibers Carry Everything</h2>
+          <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">A Few Fibers Carry Everything</h2>
           <p className="mb-4">
             Here is the part that surprises most people: a modern submarine cable may contain only 8 to 16 fiber pairs (16–32 individual strands), yet carry terabits of data per second. The capacity comes not from fiber count but from dense wavelength division multiplexing (DWDM) - packing hundreds of separate light wavelengths onto a single fiber, each carrying its own data stream simultaneously.
           </p>
@@ -102,7 +102,7 @@ const articles: Record<string, Omit<Article, 'slug'>> = {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">Hawaii at the Center of the Pacific Network</h2>
+          <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">Hawaii at the Center of the Pacific Network</h2>
           <div className="rounded-2xl overflow-hidden my-6 shadow-md">
             <Image
               src="/images/fiber/submarine-cable-map.jpg"
@@ -125,7 +125,7 @@ const articles: Record<string, Omit<Article, 'slug'>> = {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">What This Has to Do with Splicing</h2>
+          <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">What This Has to Do with Splicing</h2>
           <p className="mb-4">
             Submarine cable splicing is one of the most specialized forms of fiber work in the industry. When a submarine cable is damaged - by a ship anchor, an earthquake, or a fishing trawler - a cable repair ship is dispatched to locate the fault using specialized OTDR equipment, grapple the cable up from the seafloor, cut out the damaged section, splice in a new segment, and lower it back down. The whole operation can take weeks and costs millions of dollars.
           </p>
@@ -156,7 +156,7 @@ const articles: Record<string, Omit<Article, 'slug'>> = {
         </p>
 
         <section>
-          <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">Fusion Splicing Cost Per Splice: 2025 Benchmarks</h2>
+          <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">Fusion Splicing Cost Per Splice: 2025 Benchmarks</h2>
           <p className="mb-5">
             The &quot;per splice&quot; rate is the most common pricing unit contractors quote for fiber work. It covers the actual splicing labor at each splice point and generally includes OTDR verification of each joint. It does not typically include mobilization, material (closures, trays), or project management.
           </p>
@@ -190,41 +190,41 @@ const articles: Record<string, Omit<Article, 'slug'>> = {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">What Drives Fiber Splicing Cost</h2>
+          <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">What Drives Fiber Splicing Cost</h2>
 
-          <h3 className="text-lg font-semibold text-[#1f1f1f] mb-2">1. Fiber Count</h3>
+          <h3 className="text-lg font-medium text-[#1f1f1f] mb-2">1. Fiber Count</h3>
           <p className="mb-4">
             A 12-fiber cable has 12 splice points per closure. A 144-fiber cable has 144. Large fiber counts on a single project drive the per-splice rate down through volume pricing - a contractor who quotes $100/splice for a 24-fiber job may quote $55/splice for a 288-fiber build. Always ask about volume pricing on large projects.
           </p>
 
-          <h3 className="text-lg font-semibold text-[#1f1f1f] mb-2">2. Access and Site Conditions</h3>
+          <h3 className="text-lg font-medium text-[#1f1f1f] mb-2">2. Access and Site Conditions</h3>
           <p className="mb-4">
             Aerial splicing from a bucket truck in a clear suburban street is faster and cheaper than underground vault work in a busy downtown intersection requiring traffic control. Confined space entry (vaults classified as permit-required) adds safety overhead, equipment requirements, and often a second crew member as standby - all of which increase cost.
           </p>
 
-          <h3 className="text-lg font-semibold text-[#1f1f1f] mb-2">3. Fiber Type</h3>
+          <h3 className="text-lg font-medium text-[#1f1f1f] mb-2">3. Fiber Type</h3>
           <p className="mb-4">
             Standard OS2 single-mode fiber (the most common OSP plant) is straightforward. Ribbon fiber requires a mass fusion splicer - not all contractors own one. Bend-insensitive fiber (like Corning ClearCurve) and specialty fiber types may require different cleave settings and technique. Always confirm the contractor has experience with your specific fiber.
           </p>
 
-          <h3 className="text-lg font-semibold text-[#1f1f1f] mb-2">4. Mobilization and Travel</h3>
+          <h3 className="text-lg font-medium text-[#1f1f1f] mb-2">4. Mobilization and Travel</h3>
           <p className="mb-4">
             Most contractors charge a mobilization fee separate from the per-splice rate. This covers travel time, fuel, and setup. Typical mobilization fees run $150–$500 for local work. Rural or remote sites where the contractor must travel 2+ hours or stay overnight will add significantly to the total.
           </p>
 
-          <h3 className="text-lg font-semibold text-[#1f1f1f] mb-2">5. Materials</h3>
+          <h3 className="text-lg font-medium text-[#1f1f1f] mb-2">5. Materials</h3>
           <p className="mb-4">
             Splice closures, enclosures, splice trays, and fiber protection sleeves are not labor - they are materials billed separately. A single inline closure can cost $80–$300 in material depending on type and capacity. Dome closures for buried applications, wall-mount enclosures for buildings, and aerial splice cases all have different price points. Confirm whether your quote includes materials or is labor only.
           </p>
 
-          <h3 className="text-lg font-semibold text-[#1f1f1f] mb-2">6. Testing and Documentation</h3>
+          <h3 className="text-lg font-medium text-[#1f1f1f] mb-2">6. Testing and Documentation</h3>
           <p className="mb-4">
             OTDR testing is sometimes included in the per-splice rate and sometimes billed separately at $75–$150/hour. End-to-end loss testing with a light source and power meter may be an additional line item. If you need a formal OTDR trace report for turnover documentation, confirm this is included and ask what format the traces are delivered in.
           </p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">How to Get an Accurate Quote</h2>
+          <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">How to Get an Accurate Quote</h2>
           <p className="mb-4">
             Fiber splicing quotes are most accurate when you can provide: total fiber count, cable type and manufacturer if known, number of splice points (closures), site access conditions, and whether OTDR documentation is required for turnover. A good contractor can quote based on a cable plant drawing or a simple verbal description of the job.
           </p>
@@ -234,7 +234,7 @@ const articles: Record<string, Omit<Article, 'slug'>> = {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">Red Flags in a Splicing Quote</h2>
+          <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">Red Flags in a Splicing Quote</h2>
           <ul className="space-y-3">
             {[
               'No mention of OTDR testing - corners are being cut.',
@@ -270,7 +270,7 @@ const articles: Record<string, Omit<Article, 'slug'>> = {
         </p>
 
         <section>
-          <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">Step 1: Verify Certifications</h2>
+          <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">Step 1: Verify Certifications</h2>
           <p className="mb-4">
             The two most recognized credentials in fiber splicing are issued by the Fiber Optic Association (FOA) and BICSI. The FOA&apos;s CFOT (Certified Fiber Optic Technician) credential covers fiber handling, splicing, testing, and safety. BICSI&apos;s RCDD and ITS Installer credentials are more common in the structured cabling and enterprise space but are respected across the industry.
           </p>
@@ -283,7 +283,7 @@ const articles: Record<string, Omit<Article, 'slug'>> = {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">Step 2: Ask About Equipment</h2>
+          <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">Step 2: Ask About Equipment</h2>
           <p className="mb-4">
             Fusion splicer quality varies significantly. Professional-grade units from Fujikura (70S+, 90S+), Sumitomo (Z1C, T-502), and Fitel (S179A) produce consistent, low-loss splices and include automated alignment using core or cladding alignment systems. Inexpensive splicers - especially unbranded units from overseas - produce higher-loss splices and are more prone to failure in field conditions.
           </p>
@@ -296,7 +296,7 @@ const articles: Record<string, Omit<Article, 'slug'>> = {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">Step 3: Check Local Experience</h2>
+          <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">Step 3: Check Local Experience</h2>
           <p className="mb-4">
             A contractor who regularly works in your area knows the local underground infrastructure, conduit routing, and right-of-way requirements. They are familiar with local permit requirements and have relationships with utilities and municipalities. This reduces delays and surprises on the job.
           </p>
@@ -306,7 +306,7 @@ const articles: Record<string, Omit<Article, 'slug'>> = {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">Step 4: Require Written Documentation</h2>
+          <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">Step 4: Require Written Documentation</h2>
           <p className="mb-4">
             Before awarding work, get a written quote with a scope of work that specifies: fiber count, number of closures, splice loss specification (e.g., &lt;0.1 dB average per splice), OTDR testing at two wavelengths, and documentation deliverables (trace files, splice tray diagrams, as-built records).
           </p>
@@ -316,7 +316,7 @@ const articles: Record<string, Omit<Article, 'slug'>> = {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">Step 5: Understand the Warranty</h2>
+          <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">Step 5: Understand the Warranty</h2>
           <p>
             Quality splice contractors will warranty their work for a defined period - typically 1 year on labor for field splices. This means if a splice fails OTDR testing after turnover, or if a sealed closure develops a problem attributable to workmanship, they will return and correct it at no charge. Get the warranty terms in writing as part of your contract.
           </p>
@@ -341,7 +341,7 @@ const articles: Record<string, Omit<Article, 'slug'>> = {
         </p>
 
         <section>
-          <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">The Core Difference: Light vs. Electricity</h2>
+          <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">The Core Difference: Light vs. Electricity</h2>
           <p className="mb-4">
             Fiber optic cables transmit data as pulses of light through glass strands with cores smaller than a human hair. Copper cables transmit electrical signals through twisted pairs of copper conductors. The physics are different, the failure modes are different, and the repair techniques are completely different.
           </p>
@@ -351,7 +351,7 @@ const articles: Record<string, Omit<Article, 'slug'>> = {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">Fiber Optic Cable Repair</h2>
+          <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">Fiber Optic Cable Repair</h2>
           <p className="mb-4">
             Fiber repair requires a fusion splicer, fiber cleaver, OTDR, and splice closure hardware. The damaged section is located using the OTDR, the cable is cut back on both sides of the damage to expose clean fiber, the individual strands are fusion-spliced together, and the joint is sealed in an appropriate closure for the environment (buried, aerial, or in-building).
           </p>
@@ -361,7 +361,7 @@ const articles: Record<string, Omit<Article, 'slug'>> = {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">Copper Cable Repair</h2>
+          <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">Copper Cable Repair</h2>
           <p className="mb-4">
             Copper telephone and data cable repair uses a different set of tools: wire maps, TDR (Time Domain Reflectometer for copper), punch-down tools, and cable-specific splice connectors. Buried copper cable is commonly repaired using UY or B-wire connectors with gel fill, or direct-burial splice cases with moisture-blocking compound.
           </p>
@@ -374,7 +374,7 @@ const articles: Record<string, Omit<Article, 'slug'>> = {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">Which Type Do You Have?</h2>
+          <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">Which Type Do You Have?</h2>
           <p className="mb-4">
             If you are not sure what type of cable is damaged, look at the cable jacket. Fiber optic cables are typically labeled with &quot;FIBER OPTIC,&quot; &quot;SM&quot; (single-mode), or &quot;MM&quot; (multi-mode) and are usually smaller in diameter. Copper telephone cable is heavier, and the jacket often says &quot;Telephone Cable&quot; or a pair count like &quot;25 PR.&quot;
           </p>
@@ -402,7 +402,7 @@ const articles: Record<string, Omit<Article, 'slug'>> = {
         </p>
 
         <section>
-          <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">How OTDR Testing Works</h2>
+          <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">How OTDR Testing Works</h2>
           <p className="mb-4">
             The OTDR injects a short pulse of laser light into the fiber and listens for backscattered light returning to the instrument. Different events on the fiber - splices, connectors, bends, and breaks - each produce a characteristic reflection signature. The OTDR plots these events on a trace showing distance (horizontal axis) and optical power (vertical axis).
           </p>
@@ -412,7 +412,7 @@ const articles: Record<string, Omit<Article, 'slug'>> = {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">What OTDR Results Tell You</h2>
+          <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">What OTDR Results Tell You</h2>
           <ul className="space-y-3">
             {[
               { term: 'Splice loss', def: 'Loss at each splice point in dB. Industry standard is <0.1 dB for fusion splices.' },
@@ -430,7 +430,7 @@ const articles: Record<string, Omit<Article, 'slug'>> = {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">When to Require OTDR Testing</h2>
+          <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">When to Require OTDR Testing</h2>
           <p className="mb-4">
             OTDR testing should be required on every fiber installation and every splice repair. The only exception is very short indoor runs (typically under 100 meters) where the OTDR dead zone is longer than the cable itself - in those cases, end-to-end insertion loss testing with a light source and power meter is the appropriate method.
           </p>
@@ -440,7 +440,7 @@ const articles: Record<string, Omit<Article, 'slug'>> = {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">OTDR Test at Two Wavelengths</h2>
+          <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">OTDR Test at Two Wavelengths</h2>
           <p>
             Single-mode fiber should be tested at both 1310nm and 1550nm. Some fiber defects and splice problems show up at one wavelength but not the other. Testing at 1550nm is also more sensitive to macro-bending (tight bends in the fiber) than 1310nm. A contractor who tests at only one wavelength is not providing a complete acceptance test.
           </p>
@@ -465,7 +465,7 @@ const articles: Record<string, Omit<Article, 'slug'>> = {
         </p>
 
         <section>
-          <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">Fusion Splicing</h2>
+          <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">Fusion Splicing</h2>
           <p className="mb-4">
             Fusion splicing uses an electric arc to melt and weld two prepared fiber ends together. The fusion splicer automatically aligns the fibers using core or cladding alignment optics, fires the arc, and then displays the estimated splice loss. The process takes 60–90 seconds per fiber and produces a joint with typical losses of 0.01–0.1 dB.
           </p>
@@ -478,7 +478,7 @@ const articles: Record<string, Omit<Article, 'slug'>> = {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">Mechanical Splicing</h2>
+          <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">Mechanical Splicing</h2>
           <p className="mb-4">
             Mechanical splicing uses a pre-fabricated alignment sleeve filled with index-matching gel to hold two prepared fiber ends in alignment. No electricity or fusion is involved. The splice takes about 5 minutes to complete and requires only a fiber cleaver and the mechanical splice connector - no fusion splicer.
           </p>
@@ -491,14 +491,14 @@ const articles: Record<string, Omit<Article, 'slug'>> = {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">Which Should You Specify?</h2>
+          <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">Which Should You Specify?</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {[
               { label: 'Use Fusion', items: ['All OSP and long-haul plant', 'Any run over 500 meters', 'Carrier or enterprise grade networks', 'FTTX/FTTH deployments', 'Permanent installations'] },
               { label: 'Mechanical May Work', items: ['Emergency temporary repair', 'Short indoor runs under 100m', 'Low-bandwidth applications', 'Single-strand test or tap point', 'Where no fusion splicer is available'] },
             ].map((col) => (
               <div key={col.label} className="bg-white border border-[#e8e8e8] rounded-xl p-5">
-                <h3 className="text-[#1f1f1f] font-semibold mb-3">{col.label}</h3>
+                <h3 className="text-[#1f1f1f] font-medium mb-3">{col.label}</h3>
                 <ul className="space-y-2">
                   {col.items.map((item) => (
                     <li key={item} className="text-sm flex items-start gap-2">
@@ -530,7 +530,7 @@ const articles: Record<string, Omit<Article, 'slug'>> = {
         </p>
 
         <section>
-          <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">OSP Environments</h2>
+          <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">OSP Environments</h2>
           <p className="mb-4">
             Outside plant infrastructure runs in three basic configurations, each with distinct splicing requirements:
           </p>
@@ -541,7 +541,7 @@ const articles: Record<string, Omit<Article, 'slug'>> = {
               { type: 'Direct Buried', desc: 'Cable buried directly in the ground without conduit, accessed by excavation. Common in residential and rural areas. Damage often comes from landscaping or excavation. Direct-buried splice closures must handle ground moisture and soil pressure.' },
             ].map((env) => (
               <li key={env.type} className="bg-white border border-[#e8e8e8] rounded-xl p-4">
-                <div className="text-[#1f1f1f] font-semibold mb-1">{env.type}</div>
+                <div className="text-[#1f1f1f] font-medium mb-1">{env.type}</div>
                 <div className="text-sm">{env.desc}</div>
               </li>
             ))}
@@ -549,7 +549,7 @@ const articles: Record<string, Omit<Article, 'slug'>> = {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">Tools of the OSP Splicer</h2>
+          <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">Tools of the OSP Splicer</h2>
           <p className="mb-4">
             A professional OSP splicer carries a significant equipment load. Beyond the fusion splicer and OTDR, an experienced crew travels with: fiber cleavers, fiber holders and prep tools, splice trays and closure hardware, cable cutting and jacket stripping tools, a laptop or tablet for trace analysis, and a service vehicle configured as a mobile workspace.
           </p>
@@ -559,7 +559,7 @@ const articles: Record<string, Omit<Article, 'slug'>> = {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">Safety in OSP Work</h2>
+          <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">Safety in OSP Work</h2>
           <p className="mb-4">
             OSP splicing involves real hazards that desk-based workers do not encounter. Traffic control is required for any work in or adjacent to a roadway. Aerial work from a bucket truck requires a qualified operator and awareness of overhead power lines - accidental contact with an energized line is a fatal hazard. Underground vault entry requires confined space entry procedures when the space meets OSHA&apos;s permit-required criteria.
           </p>
@@ -569,7 +569,7 @@ const articles: Record<string, Omit<Article, 'slug'>> = {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">OSP Splice Closure Selection</h2>
+          <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">OSP Splice Closure Selection</h2>
           <p>
             The choice of splice closure depends on environment and cable type. Dome closures are the standard for buried and underground applications - they provide good moisture protection and accommodate a range of cable diameters. Aerial splice cases are designed for strand lashing and must handle UV, temperature cycling, and wind vibration. In-line closures are used where cables enter buildings or transition from outdoor to indoor-rated cable. Matching the closure type to the environment is as important as the splice quality inside it.
           </p>
@@ -642,7 +642,7 @@ export default async function BlogPostPage({ params }: Props) {
             <span className={`inline-block px-3 py-1 rounded-full text-xs font-semibold border ${article.categoryColor} mb-5`}>
               {article.category}
             </span>
-            <h1 className="text-3xl sm:text-4xl font-bold text-[#1f1f1f] leading-tight mb-4">
+            <h1 className="text-3xl sm:text-4xl font-medium text-[#1f1f1f] leading-tight mb-4">
               {article.title}
             </h1>
             <div className="flex items-center gap-4 text-sm text-[#777777]">
@@ -670,14 +670,14 @@ export default async function BlogPostPage({ params }: Props) {
           </article>
 
           {/* CTA */}
-          <div className="mt-14 bg-gradient-to-r from-[#0b5cff]/10 to-[#fafafa] border border-[#0b5cff]/20 rounded-2xl p-8 text-center">
-            <h2 className="text-xl font-bold text-[#1f1f1f] mb-3">Find a Splice Contractor Near You</h2>
+          <div className="mt-14 bg-gradient-to-r from-[#c07830]/10 to-[#fafafa] border border-[#c07830]/20 rounded-2xl p-8 text-center">
+            <h2 className="text-xl font-medium text-[#1f1f1f] mb-3">Find a Splice Contractor Near You</h2>
             <p className="text-[#555555] text-sm mb-5 max-w-md mx-auto">
               Browse verified fiber optic and cable splicing contractors across the country. Filter by service type and location.
             </p>
             <Link
               href="/search"
-              className="inline-flex items-center gap-2 bg-[#0b5cff] hover:bg-[#0946cc] text-white px-6 py-3 rounded-xl text-sm font-semibold transition-colors"
+              className="inline-flex items-center gap-2 bg-[#c07830] hover:bg-[#a8682a] text-white px-6 py-3 rounded-xl text-sm font-medium transition-colors duration-150"
             >
               Search Contractors
             </Link>
@@ -686,7 +686,7 @@ export default async function BlogPostPage({ params }: Props) {
           {/* Related posts */}
           {related.length > 0 && (
             <div className="mt-14 border-t border-[#e8e8e8] pt-10">
-              <h3 className="text-[#1f1f1f] font-bold text-xl mb-6">Related Articles</h3>
+              <h3 className="text-[#1f1f1f] font-medium text-xl mb-6">Related Articles</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {related.map((post) => (
                   <Link
@@ -697,7 +697,7 @@ export default async function BlogPostPage({ params }: Props) {
                     <span className={`inline-block px-2 py-0.5 rounded-full text-xs font-semibold border ${post.categoryColor} mb-3`}>
                       {post.category}
                     </span>
-                    <h4 className="text-[#1f1f1f] text-sm font-semibold leading-snug group-hover:text-[#0b5cff] transition-colors">
+                    <h4 className="text-[#1f1f1f] text-sm font-medium leading-snug group-hover:text-[#8b5a21] transition-colors">
                       {post.title}
                     </h4>
                   </Link>

@@ -26,10 +26,10 @@ export default function ToolsPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Hero */}
           <div className="mb-12">
-            <div className="inline-flex items-center gap-2 bg-[#0b5cff]/10 border border-[#0b5cff]/30 text-[#0b5cff] px-3 py-1.5 rounded-full text-xs font-medium mb-4">
+            <div className="inline-flex items-center gap-2 bg-[#c07830]/10 border border-[#c07830]/30 text-[#8b5a21] px-3 py-1.5 rounded-full text-xs font-medium mb-4">
               Field-Tested Equipment
             </div>
-            <h1 className="text-4xl sm:text-5xl font-bold text-[#1f1f1f] mb-4">
+            <h1 className="text-4xl sm:text-5xl font-medium text-[#1f1f1f] mb-4">
               Cable Splicing Tools &amp; Equipment
             </h1>
             <p className="text-[#555555] text-lg max-w-2xl">
@@ -48,7 +48,7 @@ export default function ToolsPage() {
               { src: '/images/fiber/IMG_1113.jpg', alt: 'JDSU T-BERD 2000 OTDR test equipment' },
             ].map((photo) => (
               <div key={photo.src} className="rounded-lg overflow-hidden aspect-square">
-                <Image src={photo.src} alt={photo.alt} width={200} height={200} className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+                <Image src={photo.src} alt={photo.alt} width={200} height={200} className="w-full h-full object-cover hover:scale-105 transition-transform duration-150" />
               </div>
             ))}
           </div>

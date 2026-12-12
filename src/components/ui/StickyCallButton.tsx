@@ -11,14 +11,12 @@ export default function StickyCallButton() {
   const containerRef = useRef<HTMLDivElement>(null)
   const shownRef = useRef(false)
 
-  // Check sessionStorage on mount
   useEffect(() => {
     if (sessionStorage.getItem(SESSION_KEY) === '1') {
       setDismissed(true)
     }
   }, [])
 
-  // Scroll listener — show after 600px
   useEffect(() => {
     if (dismissed) return
 
@@ -33,15 +31,14 @@ export default function StickyCallButton() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [dismissed])
 
-  // GSAP animate in when visible becomes true
   useEffect(() => {
     const el = containerRef.current
     if (!el) return
     if (visible) {
       gsap.fromTo(
         el,
-        { y: 40, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.45, ease: 'power3.out' }
+        { y: 24, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.35, ease: 'cubic-bezier(0.22, 1, 0.36, 1)' }
       )
     }
   }, [visible])
@@ -51,9 +48,9 @@ export default function StickyCallButton() {
     sessionStorage.setItem(SESSION_KEY, '1')
     if (el) {
       gsap.to(el, {
-        y: 40,
+        y: 24,
         opacity: 0,
-        duration: 0.3,
+        duration: 0.25,
         ease: 'power2.in',
         onComplete: () => setDismissed(true),
       })
@@ -72,7 +69,8 @@ export default function StickyCallButton() {
     >
       <Link
         href="/search"
-        className="flex items-center gap-2 bg-[#0b5cff] hover:bg-[#0946cc] text-white font-semibold text-sm px-5 py-3 rounded-full shadow-xl transition-colors duration-200 whitespace-nowrap"
+        className="flex items-center gap-2 bg-[#c07830] hover:bg-[#a8682a] text-white text-sm px-5 py-3 rounded-lg transition-colors duration-150 whitespace-nowrap"
+        style={{ fontWeight: 500 }}
         title="Find Contractors"
       >
         <svg
@@ -89,11 +87,11 @@ export default function StickyCallButton() {
       </Link>
       <button
         onClick={handleDismiss}
-        className="self-center w-6 h-6 rounded-full bg-[#eeeeee] hover:bg-gray-300 text-[#555555] hover:text-[#1f1f1f] text-xs flex items-center justify-center transition-colors duration-200 shadow-md"
+        className="self-center w-6 h-6 rounded-full bg-[#f3f1ed] hover:bg-[#e5e1da] text-[#7b7266] hover:text-[#1f1b16] text-xs flex items-center justify-center transition-colors duration-150"
         aria-label="Dismiss"
         title="Dismiss"
       >
-        ×
+        &times;
       </button>
     </div>
   )

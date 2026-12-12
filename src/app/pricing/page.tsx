@@ -89,7 +89,7 @@ export default function PricingPage() {
       {/* Hero */}
       <section className="pt-24 pb-16 px-4">
         <div className="max-w-3xl mx-auto text-center">
-          <h1 className="text-4xl sm:text-5xl font-black text-[#1f1f1f] mb-4">
+          <h1 className="text-4xl sm:text-5xl font-medium text-[#1f1f1f] mb-4">
             Simple, Transparent Pricing
           </h1>
           <p className="text-[#555555] text-lg leading-relaxed">
@@ -107,27 +107,27 @@ export default function PricingPage() {
               key={tier.name}
               className={`relative flex flex-col rounded-2xl border p-8 ${
                 tier.highlight
-                  ? 'bg-[#0b5cff]/10 border-[#0b5cff] shadow-[0_0_40px_rgba(14,165,233,0.15)]'
+                  ? 'bg-[#c07830]/10 border-[#c07830]'
                   : 'bg-white border-[#e8e8e8]'
               }`}
             >
               {tier.highlight && (
                 <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
-                  <span className="bg-[#0b5cff] text-white text-xs font-bold px-4 py-1 rounded-full uppercase tracking-wide">
+                  <span className="bg-[#c07830] text-white text-xs font-medium px-4 py-1 rounded-full">
                     Most Popular
                   </span>
                 </div>
               )}
 
               <div className="mb-6">
-                <h2 className="text-[#1f1f1f] font-bold text-xl mb-1">{tier.name}</h2>
+                <h2 className="text-[#1f1f1f] font-medium text-xl mb-1">{tier.name}</h2>
                 <div className="flex items-end gap-1 mb-3">
-                  <span className="text-4xl font-black text-[#1f1f1f]">{tier.price}</span>
+                  <span className="text-4xl font-medium text-[#1f1f1f]">{tier.price}</span>
                   <span className="text-[#555555] text-sm mb-1">/{tier.period}</span>
                 </div>
                 <p className="text-[#555555] text-sm leading-relaxed">{tier.description}</p>
                 {'annualPrice' in tier && tier.annualPrice && (
-                  <p className="text-[#0b5cff] text-sm font-semibold mt-2">
+                  <p className="text-[#8b5a21] text-sm font-medium mt-2">
                     or {tier.annualPrice}/year — save $149
                   </p>
                 )}
@@ -139,7 +139,7 @@ export default function PricingPage() {
                     href={tier.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block text-center py-3 px-6 rounded-xl font-semibold text-sm transition-colors bg-[#0b5cff] hover:bg-[#0946cc] text-white"
+                    className="block text-center py-3 px-6 rounded-xl font-medium text-sm transition-colors duration-150 bg-[#c07830] hover:bg-[#a8682a] text-white"
                   >
                     {tier.cta}
                   </a>
@@ -147,7 +147,7 @@ export default function PricingPage() {
                     href={(tier as any).annualHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block text-center py-3 px-6 rounded-xl font-semibold text-sm transition-colors bg-emerald-600 hover:bg-emerald-700 text-white"
+                    className="block text-center py-3 px-6 rounded-xl font-medium text-sm transition-colors duration-150 bg-emerald-600 hover:bg-emerald-700 text-white"
                   >
                     {(tier as any).annualCta}
                   </a>
@@ -155,7 +155,7 @@ export default function PricingPage() {
               ) : (
                 <Link
                   href={tier.href}
-                  className="block text-center py-3 px-6 rounded-xl font-semibold text-sm transition-colors bg-[#eeeeee] hover:bg-gray-300 text-[#1f1f1f] mb-8"
+                  className="block text-center py-3 px-6 rounded-xl font-medium text-sm transition-colors duration-150 bg-[#eeeeee] hover:bg-gray-300 text-[#1f1f1f] mb-8"
                 >
                   {tier.cta}
                 </Link>
@@ -187,7 +187,7 @@ export default function PricingPage() {
       </section>
 
       {/* Industry photo strip */}
-      <section className="bg-[#1a1a3e] py-8 px-4 overflow-hidden">
+      <section className="bg-[#161412] py-8 px-4 overflow-hidden">
         <div className="flex gap-3 justify-center flex-wrap max-w-5xl mx-auto">
           {[
             { src: '/images/co/IMG_9719.JPG', alt: 'CO alarm panel' },
@@ -210,15 +210,15 @@ export default function PricingPage() {
       <section className="border-y border-[#e8e8e8] bg-white py-12 px-4">
         <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
           <div>
-            <div className="text-2xl font-black text-[#0b5cff] mb-1">No Ads</div>
+            <div className="text-2xl font-medium text-[#8b5a21] mb-1">No Ads</div>
             <p className="text-[#555555] text-sm">Every result is a real contractor profile — not a sponsored placement.</p>
           </div>
           <div>
-            <div className="text-2xl font-black text-[#0b5cff] mb-1">Industry-Specific</div>
+            <div className="text-2xl font-medium text-[#8b5a21] mb-1">Industry-Specific</div>
             <p className="text-[#555555] text-sm">Built for fiber, copper, and telecom splicing — not a generic contractor directory.</p>
           </div>
           <div>
-            <div className="text-2xl font-black text-[#0b5cff] mb-1">Cancel Anytime</div>
+            <div className="text-2xl font-medium text-[#8b5a21] mb-1">Cancel Anytime</div>
             <p className="text-[#555555] text-sm">Month-to-month billing. No contracts, no cancellation fees.</p>
           </div>
         </div>
@@ -227,11 +227,11 @@ export default function PricingPage() {
       {/* FAQ */}
       <section className="py-20 px-4">
         <div className="max-w-3xl mx-auto">
-          <h2 className="text-2xl font-bold text-[#1f1f1f] mb-10 text-center">Frequently Asked Questions</h2>
+          <h2 className="text-2xl font-medium text-[#1f1f1f] mb-10 text-center">Frequently Asked Questions</h2>
           <div className="space-y-6">
             {faqs.map((faq) => (
               <div key={faq.q} className="bg-white border border-[#e8e8e8] rounded-2xl p-6">
-                <h3 className="text-[#1f1f1f] font-semibold mb-2">{faq.q}</h3>
+                <h3 className="text-[#1f1f1f] font-medium mb-2">{faq.q}</h3>
                 <p className="text-[#555555] text-sm leading-relaxed">{faq.a}</p>
               </div>
             ))}
@@ -242,11 +242,11 @@ export default function PricingPage() {
       {/* Bottom CTA */}
       <section className="pb-24 px-4 text-center">
         <div className="max-w-xl mx-auto">
-          <h2 className="text-2xl font-bold text-[#1f1f1f] mb-3">Ready to get listed?</h2>
+          <h2 className="text-2xl font-medium text-[#1f1f1f] mb-3">Ready to get listed?</h2>
           <p className="text-[#555555] mb-6 text-sm">It takes less than 5 minutes to create your free listing.</p>
           <Link
             href="/list-your-business"
-            className="inline-block bg-[#0b5cff] hover:bg-[#0946cc] text-white px-8 py-3.5 rounded-xl font-semibold transition-colors"
+            className="inline-block bg-[#c07830] hover:bg-[#a8682a] text-white px-8 py-3.5 rounded-xl font-medium transition-colors duration-150"
           >
             Create Your Free Listing
           </Link>

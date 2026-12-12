@@ -46,7 +46,7 @@ export default function FiberOpticSplicingPage() {
             <div className="inline-flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 px-3 py-1.5 rounded-full text-xs font-medium mb-5">
               Fiber Optic Splicing
             </div>
-            <h1 className="text-4xl sm:text-5xl font-bold text-[#1f1f1f] mb-5 leading-tight">
+            <h1 className="text-4xl sm:text-5xl font-medium text-[#1f1f1f] mb-5 leading-tight">
               Fiber Optic Splicing Contractors for Hire
             </h1>
             <p className="text-lg text-[#555555] mb-8 leading-relaxed">
@@ -77,7 +77,7 @@ export default function FiberOpticSplicingPage() {
                 { src: '/images/co/IMG_9716.JPG', alt: 'Equipment rack with active fiber and telecom cards' },
               ].map((photo) => (
                 <div key={photo.src} className="rounded-lg overflow-hidden aspect-square">
-                  <Image src={photo.src} alt={photo.alt} width={240} height={240} className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+                  <Image src={photo.src} alt={photo.alt} width={240} height={240} className="w-full h-full object-cover hover:scale-105 transition-transform duration-150" />
                 </div>
               ))}
             </div>
@@ -85,7 +85,7 @@ export default function FiberOpticSplicingPage() {
 
           {/* What is fiber optic splicing */}
           <section>
-            <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">What Is Fiber Optic Splicing?</h2>
+            <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">What Is Fiber Optic Splicing?</h2>
             <p className="text-[#555555] leading-relaxed mb-4">
               Fiber optic splicing is the process of permanently joining two fiber optic cables end-to-end
               to create a continuous optical path. Unlike connectorization — which uses mechanical
@@ -108,7 +108,7 @@ export default function FiberOpticSplicingPage() {
 
           {/* Types */}
           <section>
-            <h2 className="text-2xl font-bold text-[#1f1f1f] mb-6">Fusion vs. Mechanical Splicing</h2>
+            <h2 className="text-2xl font-medium text-[#1f1f1f] mb-6">Fusion vs. Mechanical Splicing</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {[
                 {
@@ -138,7 +138,7 @@ export default function FiberOpticSplicingPage() {
                   key={item.type}
                   className={`bg-white border border-${item.color}-500/20 rounded-xl p-5`}
                 >
-                  <h3 className={`text-${item.color}-400 font-bold text-lg mb-4`}>{item.type}</h3>
+                  <h3 className={`text-${item.color}-400 font-medium text-lg mb-4`}>{item.type}</h3>
                   <ul className="space-y-2">
                     {item.points.map((p) => (
                       <li key={p} className="text-[#555555] text-sm flex items-start gap-2">
@@ -153,7 +153,7 @@ export default function FiberOpticSplicingPage() {
 
           {/* Common Services */}
           <section>
-            <h2 className="text-2xl font-bold text-[#1f1f1f] mb-5">Common Fiber Splicing Services</h2>
+            <h2 className="text-2xl font-medium text-[#1f1f1f] mb-5">Common Fiber Splicing Services</h2>
             <p className="text-[#555555] leading-relaxed mb-5">
               Fiber splicing contractors handle a wide range of project types — from single-strand emergency
               repairs to mass-splicing thousands of fibers in a new ribbon cable deployment. The following
@@ -183,7 +183,7 @@ export default function FiberOpticSplicingPage() {
 
           {/* When to hire */}
           <section>
-            <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">When Do You Need a Fiber Splicing Contractor?</h2>
+            <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">When Do You Need a Fiber Splicing Contractor?</h2>
             <p className="text-[#555555] leading-relaxed mb-5">
               Fiber splicing is specialized work that requires equipment most organizations do not own and
               skills that take years to develop. Here are the most common situations that call for a
@@ -211,7 +211,7 @@ export default function FiberOpticSplicingPage() {
                 <li key={item.title} className="flex gap-4 bg-white border border-[#e8e8e8] rounded-xl p-4">
                   <span className="text-emerald-400 mt-0.5 shrink-0">&#8594;</span>
                   <div>
-                    <div className="text-[#1f1f1f] font-semibold text-sm mb-1">{item.title}</div>
+                    <div className="text-[#1f1f1f] font-medium text-sm mb-1">{item.title}</div>
                     <div className="text-[#555555] text-sm">{item.desc}</div>
                   </div>
                 </li>
@@ -221,7 +221,7 @@ export default function FiberOpticSplicingPage() {
 
           {/* What to look for */}
           <section>
-            <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">
+            <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">
               What to Look for in a Fiber Splicing Contractor
             </h2>
             <p className="text-[#555555] leading-relaxed mb-5">
@@ -258,7 +258,7 @@ export default function FiberOpticSplicingPage() {
                 >
                   <span className="text-emerald-400 mt-0.5 shrink-0">&#10003;</span>
                   <div>
-                    <div className="text-[#1f1f1f] font-semibold text-sm mb-1">{item.title}</div>
+                    <div className="text-[#1f1f1f] font-medium text-sm mb-1">{item.title}</div>
                     <div className="text-[#555555] text-sm">{item.desc}</div>
                   </div>
                 </li>
@@ -268,7 +268,7 @@ export default function FiberOpticSplicingPage() {
 
           {/* FAQs */}
           <section>
-            <h2 className="text-2xl font-bold text-[#1f1f1f] mb-6">Frequently Asked Questions</h2>
+            <h2 className="text-2xl font-medium text-[#1f1f1f] mb-6">Frequently Asked Questions</h2>
             <div className="space-y-4">
               {[
                 {
@@ -293,7 +293,7 @@ export default function FiberOpticSplicingPage() {
                 },
               ].map((faq) => (
                 <div key={faq.q} className="bg-white border border-[#e8e8e8] rounded-xl p-5">
-                  <h3 className="text-[#1f1f1f] font-semibold mb-2">{faq.q}</h3>
+                  <h3 className="text-[#1f1f1f] font-medium mb-2">{faq.q}</h3>
                   <p className="text-[#555555] text-sm leading-relaxed">{faq.a}</p>
                 </div>
               ))}
@@ -301,15 +301,15 @@ export default function FiberOpticSplicingPage() {
           </section>
 
           {/* CTA */}
-          <section className="bg-gradient-to-r from-emerald-900/20 to-[#0b5cff]/10 border border-emerald-500/20 rounded-2xl p-8 text-center">
-            <h2 className="text-2xl font-bold text-[#1f1f1f] mb-3">Ready to Find a Fiber Splicing Crew?</h2>
+          <section className="bg-gradient-to-r from-emerald-900/20 to-[#c07830]/10 border border-emerald-500/20 rounded-2xl p-8 text-center">
+            <h2 className="text-2xl font-medium text-[#1f1f1f] mb-3">Ready to Find a Fiber Splicing Crew?</h2>
             <p className="text-[#555555] mb-6 max-w-lg mx-auto">
               Search SpliceList for verified fiber optic splicing contractors in your area. Filter by service
               type, location, and emergency availability.
             </p>
             <Link
               href="/search?category=FIBER"
-              className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-white px-6 py-3 rounded-xl font-semibold text-sm transition-colors"
+              className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-white px-6 py-3 rounded-xl font-medium text-sm transition-colors duration-150"
             >
               Search Fiber Contractors
             </Link>
@@ -317,11 +317,11 @@ export default function FiberOpticSplicingPage() {
 
           {/* Internal links */}
           <section className="border-t border-[#e8e8e8] pt-10">
-            <h2 className="text-xl font-bold text-[#1f1f1f] mb-5">Related Splicing Services</h2>
+            <h2 className="text-xl font-medium text-[#1f1f1f] mb-5">Related Splicing Services</h2>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/telecom-cable-splicing"
-                className="bg-white border border-[#e8e8e8] text-[#555555] hover:border-blue-500/40 hover:text-blue-400 px-4 py-2 rounded-lg text-sm transition-all"
+                className="bg-white border border-[#e8e8e8] text-[#555555] hover:border-[#c07830]/40 hover:text-[#8b5a21] px-4 py-2 rounded-lg text-sm transition-all"
               >
                 Telecom Cable Splicing &#8594;
               </Link>

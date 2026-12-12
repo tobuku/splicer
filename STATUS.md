@@ -8,6 +8,7 @@
 - Listing submission form (Formspree) + API route with validation
 - Lead capture API with zod validation and 24h rate limit
 - Admin auth hardened: signed JWT (12h expiry) on all admin/import API routes
+- 1st Key Technology Group (Wheat Ridge, CO) added to production DB — published, verified live
 - Mass assignment fix: PATCH allowlists only `published` and `verified`
 - Hardcoded password removed from client bundle, NEXT_PUBLIC_ADMIN_PASSWORD deleted
 - Password check uses crypto.timingSafeEqual
@@ -17,6 +18,7 @@
 ## In Progress
 - Security fixes uncommitted — ready to commit and push
 - 10 untracked images in public/images/ ready to add
+- Deslop pass: replaced blue accent (#0b5cff/#0946cc) with warm palette (#c07830/#a8682a/#8b5a21), fixed heading font weights to 500, removed glow shadows/translate/uppercase-tracking slop, set transition durations to 150ms across all 13 page files
 
 ## Blocked
 - Reports API writes to filesystem (broken on Vercel read-only FS) — needs DB or /tmp

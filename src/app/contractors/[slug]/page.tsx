@@ -163,14 +163,14 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
                         </span>
                       )}
                     </div>
-                    <h1 className="text-2xl sm:text-3xl font-bold text-[#1f1f1f] mb-1">{listing.businessName}</h1>
+                    <h1 className="text-2xl sm:text-3xl font-medium text-[#1f1f1f] mb-1">{listing.businessName}</h1>
                     <p className="text-[#555555] text-sm">
                       {listing.city}, {listing.state}{listing.zip ? ` ${listing.zip}` : ''}
                       {listing.yearsInBusiness ? ` · ${listing.yearsInBusiness} years in business` : ''}
                     </p>
                   </div>
                   {listing.verified && (
-                    <div className="flex items-center gap-1.5 bg-[#0b5cff]/10 border border-[#0b5cff]/30 text-[#0b5cff] px-3 py-1.5 rounded-lg text-xs font-semibold">
+                    <div className="flex items-center gap-1.5 bg-[#c07830]/10 border border-[#c07830]/30 text-[#8b5a21] px-3 py-1.5 rounded-lg text-xs font-semibold">
                       <svg className="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                       </svg>
@@ -195,11 +195,11 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
               {/* Services */}
               {listing.services.length > 0 && (
                 <div className="bg-white border border-[#e8e8e8] rounded-2xl p-6">
-                  <h2 className="text-xl font-bold text-[#1f1f1f] mb-4">Services Offered</h2>
+                  <h2 className="text-xl font-medium text-[#1f1f1f] mb-4">Services Offered</h2>
                   <div className="grid grid-cols-2 gap-2">
                     {listing.services.map((s) => (
                       <div key={s} className="flex items-center gap-2 text-[#555555] text-sm">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#0b5cff] shrink-0" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#c07830] shrink-0" />
                         {s}
                       </div>
                     ))}
@@ -210,7 +210,7 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
               {/* Certifications */}
               {listing.certifications.length > 0 && (
                 <div className="bg-white border border-[#e8e8e8] rounded-2xl p-6">
-                  <h2 className="text-xl font-bold text-[#1f1f1f] mb-4">Certifications &amp; Licenses</h2>
+                  <h2 className="text-xl font-medium text-[#1f1f1f] mb-4">Certifications &amp; Licenses</h2>
                   <div className="flex flex-wrap gap-2">
                     {listing.certifications.map((cert) => (
                       <span key={cert} className="bg-gray-100 border border-[#e8e8e8] text-[#555555] text-xs font-medium px-3 py-1.5 rounded-lg">
@@ -223,7 +223,7 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
 
               {/* Service area */}
               <div className="bg-white border border-[#e8e8e8] rounded-2xl p-6">
-                <h2 className="text-xl font-bold text-[#1f1f1f] mb-3">Service Area</h2>
+                <h2 className="text-xl font-medium text-[#1f1f1f] mb-3">Service Area</h2>
                 <p className="text-[#555555] text-sm leading-relaxed">
                   {listing.businessName} is based in {listing.city}, {listing.state} and serves the surrounding region.
                   Contact them directly to confirm coverage for your project location.
@@ -231,14 +231,14 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
                 <div className="flex flex-wrap gap-3 mt-4">
                   <Link
                     href={`/${catSlug}`}
-                    className="text-xs text-[#0b5cff] hover:underline"
+                    className="text-xs text-[#8b5a21] hover:underline"
                   >
                     Browse all {categoryLabel(listing.category[0])} contractors
                   </Link>
                   <span className="text-gray-300">·</span>
                   <Link
                     href={`/search?state=${listing.state}`}
-                    className="text-xs text-[#0b5cff] hover:underline"
+                    className="text-xs text-[#8b5a21] hover:underline"
                   >
                     More contractors in {listing.state}
                   </Link>
@@ -259,7 +259,7 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
               {/* Reviews */}
               {listing.reviews && listing.reviews.length > 0 && (
                 <div className="bg-white border border-[#e8e8e8] rounded-2xl p-6">
-                  <h2 className="text-xl font-bold text-[#1f1f1f] mb-5">Customer Reviews</h2>
+                  <h2 className="text-xl font-medium text-[#1f1f1f] mb-5">Customer Reviews</h2>
                   <div className="space-y-4">
                     {listing.reviews.map((review) => (
                       <div key={review.id} className="border-b border-[#e8e8e8] last:border-0 pb-4 last:pb-0">
@@ -279,26 +279,26 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
             <div className="space-y-5">
               {/* Contact info */}
               <div className="bg-white border border-[#e8e8e8] rounded-2xl p-5">
-                <h3 className="text-[#1f1f1f] font-semibold mb-4">Contact</h3>
+                <h3 className="text-[#1f1f1f] font-medium mb-4">Contact</h3>
                 {listing.phone && (
-                  <a href={`tel:${listing.phone}`} className="flex items-center gap-3 text-[#555555] hover:text-[#0b5cff] transition-colors mb-3">
-                    <svg className="w-4 h-4 text-[#0b5cff] shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <a href={`tel:${listing.phone}`} className="flex items-center gap-3 text-[#555555] hover:text-[#8b5a21] transition-colors mb-3">
+                    <svg className="w-4 h-4 text-[#8b5a21] shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                     </svg>
                     {listing.phone}
                   </a>
                 )}
                 {listing.email && (
-                  <a href={`mailto:${listing.email}`} className="flex items-center gap-3 text-[#555555] hover:text-[#0b5cff] transition-colors text-sm mb-3">
-                    <svg className="w-4 h-4 text-[#0b5cff] shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <a href={`mailto:${listing.email}`} className="flex items-center gap-3 text-[#555555] hover:text-[#8b5a21] transition-colors text-sm mb-3">
+                    <svg className="w-4 h-4 text-[#8b5a21] shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                     </svg>
                     {listing.email}
                   </a>
                 )}
                 {listing.website && (
-                  <a href={listing.website.startsWith('http') ? listing.website : `https://${listing.website}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-[#555555] hover:text-[#0b5cff] transition-colors text-sm">
-                    <svg className="w-4 h-4 text-[#0b5cff] shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <a href={listing.website.startsWith('http') ? listing.website : `https://${listing.website}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-[#555555] hover:text-[#8b5a21] transition-colors text-sm">
+                    <svg className="w-4 h-4 text-[#8b5a21] shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                     </svg>
                     Visit Website
@@ -310,7 +310,7 @@ export default async function ListingPage({ params }: { params: Promise<{ slug: 
               {listing.phone && (
                 <a
                   href={`tel:${listing.phone}`}
-                  className="sm:hidden w-full flex items-center justify-center gap-2 bg-[#0b5cff] text-white py-4 rounded-2xl font-bold text-lg shadow-lg shadow-[#0b5cff]/20"
+                  className="sm:hidden w-full flex items-center justify-center gap-2 bg-[#c07830] text-white py-4 rounded-2xl font-medium text-lg shadow-lg shadow-[#c07830]/20"
                 >
                   <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" />

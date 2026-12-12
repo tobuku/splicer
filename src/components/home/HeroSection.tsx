@@ -4,24 +4,15 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-gsap.registerPlugin(ScrollTrigger)
 
 const STATS = [
   { value: 1400, suffix: '+', label: 'Contractors' },
   { value: 48, suffix: '', label: 'States' },
-  { value: 100, suffix: '%', label: 'Certified' },
 ]
-
-const WIRE_YS = [12, 22, 35, 48, 61, 74, 85]
 
 export default function HeroSection() {
   const heroRef = useRef<HTMLDivElement>(null)
-  const svgRef = useRef<SVGSVGElement>(null)
   const statRefs = useRef<(HTMLSpanElement | null)[]>([])
-  const orb1Ref = useRef<HTMLDivElement>(null)
-  const orb2Ref = useRef<HTMLDivElement>(null)
   const [city, setCity] = useState('')
   const [category, setCategory] = useState('')
   const router = useRouter()
@@ -30,127 +21,30 @@ export default function HeroSection() {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     const ctx = gsap.context(() => {
-      // ── Wire draw + ambient pulse ──────────────────────────────────────────
-      if (svgRef.current) {
-        const lines = Array.from(svgRef.current.querySelectorAll('path.wire-line'))
-        lines.forEach((line, i) => {
-          const len = (line as SVGPathElement).getTotalLength()
-          gsap.set(line, { strokeDasharray: len, strokeDashoffset: len })
+      if (prefersReduced) return
 
-          if (prefersReduced) {
-            gsap.set(line, { strokeDashoffset: 0 })
-          } else {
-            gsap.to(line, {
-              strokeDashoffset: 0,
-              duration: 2.0 + i * 0.25,
-              ease: 'power2.inOut',
-              delay: 0.08 * i,
-              onComplete() {
-                // After draw, each wire slowly pulses opacity forever
-                gsap.to(line, {
-                  opacity: i % 3 === 0 ? 0.28 : 0.18,
-                  duration: 2.5 + i * 0.5,
-                  ease: 'sine.inOut',
-                  repeat: -1,
-                  yoyo: true,
-                  delay: i * 0.35,
-                })
-              },
-            })
-          }
-        })
-      }
-
-      // ── Ambient glow orbs float ────────────────────────────────────────────
-      if (!prefersReduced) {
-        if (orb1Ref.current) {
-          gsap.to(orb1Ref.current, {
-            y: -40,
-            x: 20,
-            duration: 5.5,
-            ease: 'sine.inOut',
-            repeat: -1,
-            yoyo: true,
-          })
-        }
-        if (orb2Ref.current) {
-          gsap.to(orb2Ref.current, {
-            y: 35,
-            x: -25,
-            duration: 7,
-            ease: 'sine.inOut',
-            repeat: -1,
-            yoyo: true,
-            delay: 1.8,
-          })
-        }
-      }
-
-      // ── Main entrance timeline ─────────────────────────────────────────────
-      const tl = gsap.timeline({
-        defaults: { ease: 'power3.out' },
-        ...(prefersReduced ? { duration: 0 } : {}),
+      gsap.from('.hero-enter', {
+        opacity: 0,
+        y: 16,
+        stagger: 0.05,
+        duration: 0.5,
+        ease: 'cubic-bezier(0.22, 1, 0.36, 1)',
       })
 
-      tl.from('.hero-badge', { opacity: 0, y: -24, duration: 0.6 })
-        .from('.hero-line-1', { opacity: 0, y: 60, duration: 0.8 }, '-=0.15')
-        .from('.hero-line-2', { opacity: 0, y: 60, duration: 0.8 }, '-=0.55')
-        .from('.hero-sub',    { opacity: 0, y: 35, duration: 0.7 }, '-=0.45')
-        .from('.hero-search-label', { opacity: 0, y: 15, duration: 0.5 }, '-=0.3')
-        .from('.hero-search', { opacity: 0, y: 35, duration: 0.75 }, '-=0.3')
-        .from('.hero-ctas',   { opacity: 0, y: 20, duration: 0.6 }, '-=0.4')
-        .from('.hero-stat-wrap', { opacity: 0, y: 24, stagger: 0.1, duration: 0.55 }, '-=0.3')
-        // Right column photos stagger in after left side settles
-        .from('.hero-photo-item', {
-          opacity: 0,
-          y: 70,
-          scale: 0.88,
-          stagger: 0.18,
-          duration: 1.0,
-          ease: 'power4.out',
-        }, '-=0.4')
-
-      // ── Stats countup ──────────────────────────────────────────────────────
       STATS.forEach((stat, i) => {
         const el = statRefs.current[i]
         if (!el) return
         const obj = { val: 0 }
         gsap.to(obj, {
           val: stat.value,
-          duration: prefersReduced ? 0 : 2.0,
+          duration: 1.6,
           ease: 'power2.out',
-          delay: prefersReduced ? 0 : 1.4 + i * 0.1,
+          delay: 0.5 + i * 0.1,
           onUpdate() {
             el.textContent = Math.round(obj.val) + stat.suffix
           },
         })
       })
-
-      // ── Hero parallax on scroll ────────────────────────────────────────────
-      if (!prefersReduced) {
-        gsap.to('.hero-photos', {
-          y: -90,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: heroRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 1.2,
-          },
-        })
-
-        // Left column scrolls a touch slower for depth
-        gsap.to('.hero-left', {
-          y: -40,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: heroRef.current,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 1.5,
-          },
-        })
-      }
     }, heroRef)
 
     return () => ctx.revert()
@@ -165,115 +59,57 @@ export default function HeroSection() {
   }
 
   return (
-    <div ref={heroRef} className="relative flex items-center overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0" style={{ background: 'linear-gradient(160deg, #1a1a3e 0%, #1e3a8a 50%, #2d3a8c 100%)' }}>
-        {/* Animated SVG wire pattern */}
-        <svg
-          ref={svgRef}
-          className="absolute inset-0 w-full h-full"
-          preserveAspectRatio="none"
-          viewBox="0 0 1440 900"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-        >
-          {WIRE_YS.map((y, i) => {
-            const yPx = (y / 100) * 900
-            const wave = i % 2 === 0 ? 6 : -6
-            return (
-              <path
-                key={i}
-                className="wire-line"
-                d={`M-20,${yPx} C360,${yPx + wave} 720,${yPx - wave} 1080,${yPx + wave} L1460,${yPx}`}
-                stroke="#0b5cff"
-                strokeWidth={i % 3 === 0 ? '1.5' : '1'}
-                fill="none"
-                opacity={i % 3 === 0 ? '0.35' : '0.20'}
-                strokeLinecap="round"
-              />
-            )
-          })}
-        </svg>
-
-        {/* Gradient overlays */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a3e]/70 via-transparent to-[#1a1a3e]" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#1a1a3e]/80 via-transparent to-transparent" />
-
-        {/* Ambient glow orbs — animated via ref */}
-        <div
-          ref={orb1Ref}
-          className="absolute top-1/4 left-1/4 w-[32rem] h-[32rem] rounded-full pointer-events-none"
-          style={{ background: 'radial-gradient(circle, rgba(11,92,255,0.18) 0%, transparent 70%)' }}
-        />
-        <div
-          ref={orb2Ref}
-          className="absolute bottom-1/3 right-1/4 w-72 h-72 rounded-full pointer-events-none"
-          style={{ background: 'radial-gradient(circle, rgba(245,158,11,0.10) 0%, transparent 70%)' }}
-        />
-      </div>
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-12">
+    <div ref={heroRef} className="relative overflow-hidden" style={{ background: '#161412' }}>
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
 
-          {/* ── Left column ──────────────────────────────────────────────── */}
-          <div className="hero-left max-w-2xl">
-            {/* Badge */}
-            <div className="hero-badge inline-flex items-center gap-2 bg-white/10 border border-white/30 text-white px-4 py-2 rounded-full text-sm font-medium mb-7">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
-              </span>
-              1,400+ Verified Contractors Nationwide
-            </div>
+          {/* Left column */}
+          <div className="max-w-2xl">
+            <p className="hero-enter text-sm text-[#8a847a] mb-6">
+              1,400+ verified contractors across 48 states
+            </p>
 
-            {/* H1 */}
-            <h1 className="font-bold leading-tight mb-6">
-              <span className="hero-line-1 block text-4xl sm:text-5xl lg:text-6xl text-white/90 mb-1">
+            <h1 className="hero-enter mb-6" style={{ fontWeight: 500, lineHeight: 1.06 }}>
+              <span className="block text-4xl sm:text-5xl lg:text-[3.5rem] text-[#efe9de] mb-1">
                 The National Directory for
               </span>
-              <span className="hero-line-2 block text-4xl sm:text-5xl lg:text-6xl text-white">
-                <span className="relative inline-block text-[#0b5cff]">
-                  Cable
-                  <span
-                    className="absolute left-0 w-full"
-                    style={{
-                      height: '3px',
-                      background: 'linear-gradient(90deg, #0b5cff, #38bdf8)',
-                      borderRadius: '2px',
-                      bottom: '-4px',
-                    }}
-                  />
-                </span>{' '}
+              <span className="block text-4xl sm:text-5xl lg:text-[3.5rem] text-[#efe9de]">
+                <span className="text-[#c07830]" style={{ borderBottom: '2px solid #c07830', paddingBottom: '2px' }}>Cable</span>{' '}
                 Splicing Contractors
               </span>
             </h1>
 
-            {/* Subheadline */}
-            <p className="hero-sub text-lg sm:text-xl text-white/80 leading-relaxed mb-8 max-w-2xl">
-              Connect with vetted telecom, fiber optic, and copper cable splicing crews for commercial, residential, and emergency projects across the United States.
+            <p className="hero-enter text-lg text-[#aaa398] leading-relaxed mb-8 max-w-xl" style={{ fontWeight: 400 }}>
+              Connect with vetted telecom, fiber optic, and copper cable splicing crews
+              for commercial, residential, and emergency projects.
             </p>
 
-            {/* Search label */}
-            <p className="hero-search-label text-xs font-semibold uppercase tracking-widest text-white/60 mb-2 ml-1">
+            <p className="hero-enter text-xs text-[#8a847a] mb-2 ml-1">
               Find splice crews near you
             </p>
 
-            {/* Search bar */}
             <form
               onSubmit={handleSearch}
-              className="hero-search bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg flex flex-col sm:flex-row gap-0 mb-6 max-w-2xl shadow-2xl overflow-hidden"
+              className="hero-enter flex flex-col sm:flex-row mb-6 max-w-2xl overflow-hidden"
+              style={{
+                background: '#1c1a18',
+                border: '1px solid rgba(239,233,222,0.08)',
+                borderRadius: '10px',
+              }}
             >
               <input
                 type="text"
                 placeholder="City or state..."
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
-                className="flex-1 bg-transparent px-5 py-4 text-white placeholder-white/50 outline-none text-sm border-b sm:border-b-0 sm:border-r border-white/20"
+                className="flex-1 bg-transparent px-5 py-4 text-[#efe9de] placeholder-[#8a847a] outline-none text-sm border-b sm:border-b-0 sm:border-r"
+                style={{ borderColor: 'rgba(239,233,222,0.08)' }}
               />
               <select
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="bg-transparent border-0 text-white/80 px-5 py-4 text-sm outline-none cursor-pointer border-b sm:border-b-0 sm:border-r border-white/20 min-w-[160px]"
+                className="bg-transparent border-0 text-[#aaa398] px-5 py-4 text-sm outline-none cursor-pointer border-b sm:border-b-0 sm:border-r min-w-[160px]"
+                style={{ borderColor: 'rgba(239,233,222,0.08)' }}
               >
                 <option value="">All Services</option>
                 <option value="FIBER">Fiber Optic</option>
@@ -282,37 +118,36 @@ export default function HeroSection() {
               </select>
               <button
                 type="submit"
-                className="bg-[#0b5cff] hover:bg-[#0946cc] text-white px-8 py-4 font-semibold text-sm transition-colors duration-200 whitespace-nowrap"
+                className="text-white px-8 py-4 text-sm transition-colors duration-150 whitespace-nowrap"
+                style={{ background: '#c07830', fontWeight: 500 }}
               >
                 Search
               </button>
             </form>
 
-            {/* Secondary CTAs */}
-            <div className="hero-ctas flex flex-wrap gap-6 mb-8">
-              <Link href="/locations" className="text-white/70 hover:text-white text-sm transition-colors">
-                Browse by State →
+            <div className="hero-enter flex flex-wrap gap-6 mb-8">
+              <Link href="/locations" className="text-[#8a847a] hover:text-[#efe9de] text-sm transition-colors duration-150">
+                Browse by State &rarr;
               </Link>
             </div>
 
-            {/* Stats */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6">
+            <div className="hero-enter flex gap-12">
               {STATS.map((stat, i) => (
-                <div key={stat.label} className="hero-stat-wrap">
-                  <div className="text-2xl sm:text-3xl font-bold text-white tabular-nums">
+                <div key={stat.label}>
+                  <div className="text-2xl sm:text-3xl text-[#efe9de] tabular-nums" style={{ fontWeight: 500 }}>
                     <span ref={(el) => { statRefs.current[i] = el }}>
                       0{stat.suffix}
                     </span>
                   </div>
-                  <div className="text-white/70 text-sm mt-0.5">{stat.label}</div>
+                  <div className="text-[#8a847a] text-sm mt-1">{stat.label}</div>
                 </div>
               ))}
             </div>
           </div>
 
-          {/* ── Right column — photo collage ─────────────────────────────── */}
-          <div className="hero-photos hidden lg:grid grid-cols-2 gap-3">
-            <div className="hero-photo-item col-span-2 rounded-xl overflow-hidden aspect-video shadow-2xl ring-1 ring-[#e8e8e8]">
+          {/* Right column — photo collage */}
+          <div className="hidden lg:grid grid-cols-2 gap-3">
+            <div className="hero-enter col-span-2 overflow-hidden aspect-video" style={{ borderRadius: '12px' }}>
               <Image
                 src="/images/fiber/IMG_5010.jpg"
                 alt="Fiber splice tray with completed splices"
@@ -322,7 +157,7 @@ export default function HeroSection() {
                 priority
               />
             </div>
-            <div className="hero-photo-item rounded-xl overflow-hidden shadow-xl ring-1 ring-[#e8e8e8]" style={{ aspectRatio: '4/3' }}>
+            <div className="hero-enter overflow-hidden" style={{ borderRadius: '10px', aspectRatio: '4/3' }}>
               <Image
                 src="/images/copper/IMG_0818.jpg"
                 alt="Copper cable splice"
@@ -331,7 +166,7 @@ export default function HeroSection() {
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="hero-photo-item rounded-xl overflow-hidden shadow-xl ring-1 ring-[#e8e8e8]" style={{ aspectRatio: '4/3' }}>
+            <div className="hero-enter overflow-hidden" style={{ borderRadius: '10px', aspectRatio: '4/3' }}>
               <Image
                 src="/images/co/IMG_9719.JPG"
                 alt="Central office system alarm panel with amber and red status indicators"

@@ -46,7 +46,7 @@ export default function CopperCableSplicingPage() {
             <div className="inline-flex items-center gap-2 bg-amber-500/10 border border-amber-500/30 text-amber-400 px-3 py-1.5 rounded-full text-xs font-medium mb-5">
               Copper Cable Splicing
             </div>
-            <h1 className="text-4xl sm:text-5xl font-bold text-[#1f1f1f] mb-5 leading-tight">
+            <h1 className="text-4xl sm:text-5xl font-medium text-[#1f1f1f] mb-5 leading-tight">
               Copper Cable Splicing Contractors
             </h1>
             <p className="text-lg text-[#555555] mb-8 leading-relaxed">
@@ -76,7 +76,7 @@ export default function CopperCableSplicingPage() {
                 { src: '/images/co/od_photo-22145_singular_display_fullPicture.jpeg', alt: 'Protector frame with color-coded terminals' },
               ].map((photo) => (
                 <div key={photo.src} className="rounded-lg overflow-hidden aspect-square">
-                  <Image src={photo.src} alt={photo.alt} width={240} height={240} className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+                  <Image src={photo.src} alt={photo.alt} width={240} height={240} className="w-full h-full object-cover hover:scale-105 transition-transform duration-150" />
                 </div>
               ))}
             </div>
@@ -84,7 +84,7 @@ export default function CopperCableSplicingPage() {
 
           {/* What is copper cable splicing */}
           <section>
-            <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">What Is Copper Cable Splicing?</h2>
+            <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">What Is Copper Cable Splicing?</h2>
             <p className="text-[#555555] leading-relaxed mb-4">
               Copper cable splicing is the process of permanently joining multi-pair copper telecommunications
               cables using a combination of individual wire splices, insulation displacement connectors (IDCs),
@@ -109,7 +109,7 @@ export default function CopperCableSplicingPage() {
 
           {/* Cable types and environments */}
           <section>
-            <h2 className="text-2xl font-bold text-[#1f1f1f] mb-6">Copper Cable Types and Work Environments</h2>
+            <h2 className="text-2xl font-medium text-[#1f1f1f] mb-6">Copper Cable Types and Work Environments</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {[
                 {
@@ -139,7 +139,7 @@ export default function CopperCableSplicingPage() {
                   key={item.type}
                   className={`bg-white border border-${item.color}-500/20 rounded-xl p-5`}
                 >
-                  <h3 className={`text-${item.color}-400 font-bold text-lg mb-4`}>{item.type}</h3>
+                  <h3 className={`text-${item.color}-400 font-medium text-lg mb-4`}>{item.type}</h3>
                   <ul className="space-y-2">
                     {item.points.map((p) => (
                       <li key={p} className="text-[#555555] text-sm flex items-start gap-2">
@@ -154,7 +154,7 @@ export default function CopperCableSplicingPage() {
 
           {/* Distribution frames and cable vault */}
           <section>
-            <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">The Distribution Plant</h2>
+            <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">The Distribution Plant</h2>
             <p className="text-[#555555] leading-relaxed mb-5">
               Copper cable splicing connects the outside plant to the distribution frames, cross-connects, and
               protector equipment inside the central office — the backbone of legacy telephone infrastructure
@@ -193,7 +193,7 @@ export default function CopperCableSplicingPage() {
 
           {/* Common Services */}
           <section>
-            <h2 className="text-2xl font-bold text-[#1f1f1f] mb-5">Common Copper Splicing Services</h2>
+            <h2 className="text-2xl font-medium text-[#1f1f1f] mb-5">Common Copper Splicing Services</h2>
             <p className="text-[#555555] leading-relaxed mb-5">
               Copper splice contractors handle the full range of outside plant work on existing telephone
               cable infrastructure — from single-pair pair-gain assignments to large-count cable breaks
@@ -224,7 +224,7 @@ export default function CopperCableSplicingPage() {
 
           {/* When to hire */}
           <section>
-            <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">
+            <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">
               When Do You Need a Copper Splicing Contractor?
             </h2>
             <p className="text-[#555555] leading-relaxed mb-5">
@@ -254,7 +254,7 @@ export default function CopperCableSplicingPage() {
                 <li key={item.title} className="flex gap-4 bg-white border border-[#e8e8e8] rounded-xl p-4">
                   <span className="text-amber-400 mt-0.5 shrink-0">&#8594;</span>
                   <div>
-                    <div className="text-[#1f1f1f] font-semibold text-sm mb-1">{item.title}</div>
+                    <div className="text-[#1f1f1f] font-medium text-sm mb-1">{item.title}</div>
                     <div className="text-[#555555] text-sm">{item.desc}</div>
                   </div>
                 </li>
@@ -264,7 +264,7 @@ export default function CopperCableSplicingPage() {
 
           {/* What to look for */}
           <section>
-            <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">
+            <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">
               What to Look for in a Copper Splicing Contractor
             </h2>
             <p className="text-[#555555] leading-relaxed mb-5">
@@ -301,7 +301,7 @@ export default function CopperCableSplicingPage() {
                 >
                   <span className="text-amber-400 mt-0.5 shrink-0">&#10003;</span>
                   <div>
-                    <div className="text-[#1f1f1f] font-semibold text-sm mb-1">{item.title}</div>
+                    <div className="text-[#1f1f1f] font-medium text-sm mb-1">{item.title}</div>
                     <div className="text-[#555555] text-sm">{item.desc}</div>
                   </div>
                 </li>
@@ -311,7 +311,7 @@ export default function CopperCableSplicingPage() {
 
           {/* Copper vs fiber */}
           <section>
-            <h2 className="text-2xl font-bold text-[#1f1f1f] mb-4">Copper vs. Fiber: When to Repair vs. Replace</h2>
+            <h2 className="text-2xl font-medium text-[#1f1f1f] mb-4">Copper vs. Fiber: When to Repair vs. Replace</h2>
             <p className="text-[#555555] leading-relaxed mb-4">
               A common question when dealing with damaged or degraded copper cable plant is whether to
               repair the existing copper or replace it with fiber. The answer depends on the age of the
@@ -334,7 +334,7 @@ export default function CopperCableSplicingPage() {
 
           {/* FAQs */}
           <section>
-            <h2 className="text-2xl font-bold text-[#1f1f1f] mb-6">Frequently Asked Questions</h2>
+            <h2 className="text-2xl font-medium text-[#1f1f1f] mb-6">Frequently Asked Questions</h2>
             <div className="space-y-4">
               {[
                 {
@@ -359,7 +359,7 @@ export default function CopperCableSplicingPage() {
                 },
               ].map((faq) => (
                 <div key={faq.q} className="bg-white border border-[#e8e8e8] rounded-xl p-5">
-                  <h3 className="text-[#1f1f1f] font-semibold mb-2">{faq.q}</h3>
+                  <h3 className="text-[#1f1f1f] font-medium mb-2">{faq.q}</h3>
                   <p className="text-[#555555] text-sm leading-relaxed">{faq.a}</p>
                 </div>
               ))}
@@ -368,7 +368,7 @@ export default function CopperCableSplicingPage() {
 
           {/* CTA */}
           <section className="bg-gradient-to-r from-amber-900/20 to-[#f59e0b]/10 border border-amber-500/20 rounded-2xl p-8 text-center">
-            <h2 className="text-2xl font-bold text-[#1f1f1f] mb-3">
+            <h2 className="text-2xl font-medium text-[#1f1f1f] mb-3">
               Need a Copper Splice Crew for Your Project?
             </h2>
             <p className="text-[#555555] mb-6 max-w-lg mx-auto">
@@ -377,7 +377,7 @@ export default function CopperCableSplicingPage() {
             </p>
             <Link
               href="/search?category=COPPER"
-              className="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-white px-6 py-3 rounded-xl font-semibold text-sm transition-colors"
+              className="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-white px-6 py-3 rounded-xl font-medium text-sm transition-colors duration-150"
             >
               Search Copper Contractors
             </Link>
@@ -385,7 +385,7 @@ export default function CopperCableSplicingPage() {
 
           {/* Internal links */}
           <section className="border-t border-[#e8e8e8] pt-10">
-            <h2 className="text-xl font-bold text-[#1f1f1f] mb-5">Related Splicing Services</h2>
+            <h2 className="text-xl font-medium text-[#1f1f1f] mb-5">Related Splicing Services</h2>
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/fiber-optic-splicing"
@@ -395,7 +395,7 @@ export default function CopperCableSplicingPage() {
               </Link>
               <Link
                 href="/telecom-cable-splicing"
-                className="bg-white border border-[#e8e8e8] text-[#555555] hover:border-blue-500/40 hover:text-blue-400 px-4 py-2 rounded-lg text-sm transition-all"
+                className="bg-white border border-[#e8e8e8] text-[#555555] hover:border-[#c07830]/40 hover:text-[#8b5a21] px-4 py-2 rounded-lg text-sm transition-all"
               >
                 Telecom Cable Splicing &#8594;
               </Link>

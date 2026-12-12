@@ -20,8 +20,8 @@ export default function RecommendedTools({ splicingCategory, limit = 4 }: Props)
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h2 className="text-2xl font-bold text-[#1f1f1f] mb-1">Recommended Equipment</h2>
-            <p className="text-[#555555] text-sm">
+            <h2 className="text-2xl text-[#1f1b16] mb-1" style={{ fontWeight: 500 }}>Recommended Equipment</h2>
+            <p className="text-[#5e554a] text-sm">
               {splicingCategory
                 ? `Tools used by professional ${splicingCategory === 'FIBER' ? 'fiber optic' : splicingCategory === 'COPPER' ? 'copper cable' : 'telecom'} splice crews.`
                 : 'Field-tested gear used by professional splice crews.'}
@@ -29,7 +29,7 @@ export default function RecommendedTools({ splicingCategory, limit = 4 }: Props)
           </div>
           <Link
             href="/tools"
-            className="text-[#0b5cff] hover:text-[#0946cc] text-sm font-semibold transition-colors hidden sm:block whitespace-nowrap"
+            className="text-[#8b5a21] hover:text-[#a8682a] text-sm transition-colors duration-150 hidden sm:block whitespace-nowrap" style={{ fontWeight: 500 }}
           >
             See All Tools &rarr;
           </Link>
@@ -42,12 +42,12 @@ export default function RecommendedTools({ splicingCategory, limit = 4 }: Props)
         </div>
 
         <div className="mt-4 sm:hidden">
-          <Link href="/tools" className="text-[#0b5cff] text-sm font-semibold">
+          <Link href="/tools" className="text-[#8b5a21] text-sm" style={{ fontWeight: 500 }}>
             See All Tools &rarr;
           </Link>
         </div>
 
-        <p className="text-[#555555] text-xs mt-6">
+        <p className="text-[#5e554a] text-xs mt-6">
           Affiliate links — SpliceList earns a small commission at no cost to you.
         </p>
       </div>
